@@ -1,0 +1,22 @@
+[Script Info]
+Title: Legendas Dinamicas Hormozi TikTok
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: HormoziMain,DejaVu Sans,82,&H00FFFFFF,&H000000FF,&H00000000,&H90000000,-1,0,0,0,100,100,2,0,1,8,4,2,60,60,480,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.43,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}GOLAÇO{\r} {\c&H00FFFFFF&}INCRÍVEL {\c&H00FFFFFF&}DO
+Dialogue: 0,0:00:00.43,0:00:00.86,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}GOLAÇO {\c&H0022FF&\fscx110\fscy110}INCRÍVEL{\r} {\c&H00FFFFFF&}DO
+Dialogue: 0,0:00:00.86,0:00:01.29,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}GOLAÇO {\c&H00FFFFFF&}INCRÍVEL {\c&H0022FF&\fscx110\fscy110}DO{\r}
+Dialogue: 0,0:00:01.29,0:00:01.71,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}NEYMAR{\r} {\c&H00FFFFFF&}NA {\c&H00FFFFFF&}CHAMPIONS
+Dialogue: 0,0:00:01.71,0:00:02.14,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}NEYMAR {\c&H0022FF&\fscx110\fscy110}NA{\r} {\c&H00FFFFFF&}CHAMPIONS
+Dialogue: 0,0:00:02.14,0:00:02.57,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}NEYMAR {\c&H00FFFFFF&}NA {\c&H0022FF&\fscx110\fscy110}CHAMPIONS{\r}
+Dialogue: 0,0:00:02.57,0:00:03.00,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}LEAGUE{\r}

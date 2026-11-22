@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Filtros de Sombra e Brilho Compatíveis -->
+    <filter id="daviShadow" x="-20%" y="-20%" width="150%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="16" />
+      <feOffset dx="0" dy="14" result="offsetblur" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.8" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="24" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradientes Principais -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080a10" />
+      <stop offset="50%" stop-color="#0f1422" />
+      <stop offset="100%" stop-color="#181e30" />
+    </linearGradient>
+
+    <radialGradient id="cyanAura" cx="30%" cy="25%" r="60%">
+      <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.4" />
+      <stop offset="50%" stop-color="#00f2fe" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="purpleAura" cx="75%" cy="75%" r="60%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.35" />
+      <stop offset="50%" stop-color="#ec4899" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.8" />
+    </linearGradient>
+
+    <linearGradient id="daviGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="30%" stop-color="#6366f1" />
+      <stop offset="70%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+
+    <linearGradient id="playGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="40%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+
+    <linearGradient id="ringGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f2fe" />
+      <stop offset="35%" stop-color="#6366f1" />
+      <stop offset="70%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#f43f5e" />
+    </linearGradient>
+
+    <linearGradient id="glossGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18" />
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fundo Squircle (Padrão Apple iOS / Android Adaptive) -->
+  <rect x="32" y="32" width="960" height="960" rx="220" ry="220" fill="url(#bgGrad)" />
+
+  <!-- Auras de Iluminação de Fundo -->
+  <rect x="32" y="32" width="960" height="960" rx="220" ry="220" fill="url(#cyanAura)" />
+  <rect x="32" y="32" width="960" height="960" rx="220" ry="220" fill="url(#purpleAura)" />
+
+  <!-- Borda Chanfrada com Brilho Neon -->
+  <rect x="34" y="34" width="956" height="956" rx="218" ry="218" fill="none" stroke="url(#borderGrad)" stroke-width="6" opacity="0.85" />
+
+  <!-- Anel Orbital Estilizado (Multiplataformas & IA) -->
+  <circle cx="512" cy="512" r="340" fill="none" stroke="url(#ringGrad)" stroke-width="12" stroke-dasharray="24 16" opacity="0.45" filter="url(#neonGlow)" />
+  <circle cx="512" cy="512" r="310" fill="none" stroke="url(#ringGrad)" stroke-width="4" opacity="0.2" />
+
+  <!-- Letra 'D' Tecnológica 3D & Botão Play Central -->
+  <g filter="url(#daviShadow)">
+    <!-- Haste Vertical do D -->
+    <rect x="290" y="260" width="86" height="504" rx="43" fill="url(#daviGrad)" />
+
+    <!-- Arco do D (Curva Externa e Interna) -->
+    <path d="M 333 260
+             H 500
+             C 680 260, 780 370, 780 512
+             C 780 654, 680 764, 500 764
+             H 333" 
+          fill="none" 
+          stroke="url(#daviGrad)" 
+          stroke-width="86" 
+          stroke-linecap="round" 
+          stroke-linejoin="round" />
+  </g>
+
+  <!-- Botão Play Central Neon (▶️ Estúdio de Vídeo) -->
+  <g filter="url(#neonGlow)">
+    <polygon points="460,400 460,624 635,512" fill="url(#playGrad)" />
+  </g>
+
+  <!-- Pontos de Brilho High-Tech / Sparkle de IA -->
+  <circle cx="750" cy="340" r="8" fill="#38bdf8" filter="url(#neonGlow)" />
+  <circle cx="270" cy="680" r="6" fill="#ec4899" filter="url(#neonGlow)" />
+  <circle cx="635" cy="512" r="10" fill="#ffffff" opacity="0.9" filter="url(#neonGlow)" />
+
+  <!-- Reflexo de Vidro Diagonal (Glassmorphism Glossy Apple Style) -->
+  <path d="M 32 250
+           C 32 130, 130 32, 250 32
+           H 774
+           C 894 32, 992 130, 992 250
+           V 450
+           C 680 530, 310 490, 32 410
+           Z" 
+        fill="url(#glossGrad)" />
+
+</svg>

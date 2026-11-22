@@ -1,0 +1,114 @@
+[Script Info]
+Title: Legendas Dinamicas Hormozi TikTok
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: HormoziMain,DejaVu Sans,82,&H00FFFFFF,&H000000FF,&H00000000,&H90000000,-1,0,0,0,100,100,2,0,1,8,4,2,60,60,480,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.03,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}PRESTA{\r} {\c&H00FFFFFF&}MUITA {\c&H00FFFFFF&}ATENÇÃO
+Dialogue: 0,0:00:00.03,0:00:00.06,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}PRESTA {\c&H0022FF&\fscx110\fscy110}MUITA{\r} {\c&H00FFFFFF&}ATENÇÃO
+Dialogue: 0,0:00:00.06,0:00:00.09,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}PRESTA {\c&H00FFFFFF&}MUITA {\c&H0022FF&\fscx110\fscy110}ATENÇÃO{\r}
+Dialogue: 0,0:00:00.09,0:00:00.12,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}NISSO{\r} {\c&H00FFFFFF&}SE {\c&H00FFFFFF&}VOCÊ
+Dialogue: 0,0:00:00.12,0:00:00.15,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}NISSO {\c&H0022FF&\fscx110\fscy110}SE{\r} {\c&H00FFFFFF&}VOCÊ
+Dialogue: 0,0:00:00.15,0:00:00.18,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}NISSO {\c&H00FFFFFF&}SE {\c&H0022FF&\fscx110\fscy110}VOCÊ{\r}
+Dialogue: 0,0:00:00.18,0:00:00.21,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}É{\r} {\c&H00FFFFFF&}APAIXONADO {\c&H00FFFFFF&}POR
+Dialogue: 0,0:00:00.21,0:00:00.24,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}É {\c&H0022FF&\fscx110\fscy110}APAIXONADO{\r} {\c&H00FFFFFF&}POR
+Dialogue: 0,0:00:00.24,0:00:00.27,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}É {\c&H00FFFFFF&}APAIXONADO {\c&H0022FF&\fscx110\fscy110}POR{\r}
+Dialogue: 0,0:00:00.27,0:00:00.30,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}FUTEBOL{\r} {\c&H00FFFFFF&}NOVO {\c&H00FFFFFF&}CONTEÚDO
+Dialogue: 0,0:00:00.30,0:00:00.33,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}FUTEBOL {\c&H0022FF&\fscx110\fscy110}NOVO{\r} {\c&H00FFFFFF&}CONTEÚDO
+Dialogue: 0,0:00:00.33,0:00:00.36,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}FUTEBOL {\c&H00FFFFFF&}NOVO {\c&H0022FF&\fscx110\fscy110}CONTEÚDO{\r}
+Dialogue: 0,0:00:00.36,0:00:00.39,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}VIRAL{\r} {\c&H00FFFFFF&}MUDOU {\c&H00FFFFFF&}COMPLETAMENTE
+Dialogue: 0,0:00:00.39,0:00:00.42,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}VIRAL {\c&H0022FF&\fscx110\fscy110}MUDOU{\r} {\c&H00FFFFFF&}COMPLETAMENTE
+Dialogue: 0,0:00:00.42,0:00:00.45,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}VIRAL {\c&H00FFFFFF&}MUDOU {\c&H0022FF&\fscx110\fscy110}COMPLETAMENTE{\r}
+Dialogue: 0,0:00:00.45,0:00:00.48,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}A{\r} {\c&H00FFFFFF&}HISTÓRIA {\c&H00FFFFFF&}QUANDO
+Dialogue: 0,0:00:00.48,0:00:00.52,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}A {\c&H0022FF&\fscx110\fscy110}HISTÓRIA{\r} {\c&H00FFFFFF&}QUANDO
+Dialogue: 0,0:00:00.52,0:00:00.55,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}A {\c&H00FFFFFF&}HISTÓRIA {\c&H0022FF&\fscx110\fscy110}QUANDO{\r}
+Dialogue: 0,0:00:00.55,0:00:00.58,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}A{\r} {\c&H00FFFFFF&}GENTE {\c&H00FFFFFF&}ANALISA
+Dialogue: 0,0:00:00.58,0:00:00.61,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}A {\c&H0022FF&\fscx110\fscy110}GENTE{\r} {\c&H00FFFFFF&}ANALISA
+Dialogue: 0,0:00:00.61,0:00:00.64,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}A {\c&H00FFFFFF&}GENTE {\c&H0022FF&\fscx110\fscy110}ANALISA{\r}
+Dialogue: 0,0:00:00.64,0:00:00.67,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}COM{\r} {\c&H00FFFFFF&}CALMA {\c&H00FFFFFF&}TODOS
+Dialogue: 0,0:00:00.67,0:00:00.70,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}COM {\c&H0022FF&\fscx110\fscy110}CALMA{\r} {\c&H00FFFFFF&}TODOS
+Dialogue: 0,0:00:00.70,0:00:00.73,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}COM {\c&H00FFFFFF&}CALMA {\c&H0022FF&\fscx110\fscy110}TODOS{\r}
+Dialogue: 0,0:00:00.73,0:00:00.76,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}OS{\r} {\c&H00FFFFFF&}DETALHES {\c&H00FFFFFF&}FICA
+Dialogue: 0,0:00:00.76,0:00:00.79,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}OS {\c&H0022FF&\fscx110\fscy110}DETALHES{\r} {\c&H00FFFFFF&}FICA
+Dialogue: 0,0:00:00.79,0:00:00.82,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}OS {\c&H00FFFFFF&}DETALHES {\c&H0022FF&\fscx110\fscy110}FICA{\r}
+Dialogue: 0,0:00:00.82,0:00:00.85,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}CLARO{\r} {\c&H00FFFFFF&}QUE {\c&H00FFFFFF&}A
+Dialogue: 0,0:00:00.85,0:00:00.88,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}CLARO {\c&H0022FF&\fscx110\fscy110}QUE{\r} {\c&H00FFFFFF&}A
+Dialogue: 0,0:00:00.88,0:00:00.91,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}CLARO {\c&H00FFFFFF&}QUE {\c&H0022FF&\fscx110\fscy110}A{\r}
+Dialogue: 0,0:00:00.91,0:00:00.94,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}DIFERENÇA{\r} {\c&H00FFFFFF&}ESTÁ {\c&H00FFFFFF&}NA
+Dialogue: 0,0:00:00.94,0:00:00.97,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}DIFERENÇA {\c&H0022FF&\fscx110\fscy110}ESTÁ{\r} {\c&H00FFFFFF&}NA
+Dialogue: 0,0:00:00.97,0:00:01.00,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}DIFERENÇA {\c&H00FFFFFF&}ESTÁ {\c&H0022FF&\fscx110\fscy110}NA{\r}
+Dialogue: 0,0:00:01.00,0:00:01.03,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}CONSISTÊNCIA{\r} {\c&H00FFFFFF&}E {\c&H00FFFFFF&}NA
+Dialogue: 0,0:00:01.03,0:00:01.06,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}CONSISTÊNCIA {\c&H0022FF&\fscx110\fscy110}E{\r} {\c&H00FFFFFF&}NA
+Dialogue: 0,0:00:01.06,0:00:01.09,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}CONSISTÊNCIA {\c&H00FFFFFF&}E {\c&H0022FF&\fscx110\fscy110}NA{\r}
+Dialogue: 0,0:00:01.09,0:00:01.12,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}ESTRATÉGIA{\r} {\c&H00FFFFFF&}MUITA {\c&H00FFFFFF&}GENTE
+Dialogue: 0,0:00:01.12,0:00:01.15,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}ESTRATÉGIA {\c&H0022FF&\fscx110\fscy110}MUITA{\r} {\c&H00FFFFFF&}GENTE
+Dialogue: 0,0:00:01.15,0:00:01.18,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}ESTRATÉGIA {\c&H00FFFFFF&}MUITA {\c&H0022FF&\fscx110\fscy110}GENTE{\r}
+Dialogue: 0,0:00:01.18,0:00:01.21,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}TENTA{\r} {\c&H00FFFFFF&}COMPLICAR {\c&H00FFFFFF&}MAS
+Dialogue: 0,0:00:01.21,0:00:01.24,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}TENTA {\c&H0022FF&\fscx110\fscy110}COMPLICAR{\r} {\c&H00FFFFFF&}MAS
+Dialogue: 0,0:00:01.24,0:00:01.27,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}TENTA {\c&H00FFFFFF&}COMPLICAR {\c&H0022FF&\fscx110\fscy110}MAS{\r}
+Dialogue: 0,0:00:01.27,0:00:01.30,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}A{\r} {\c&H00FFFFFF&}VERDADE {\c&H00FFFFFF&}É
+Dialogue: 0,0:00:01.30,0:00:01.33,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}A {\c&H0022FF&\fscx110\fscy110}VERDADE{\r} {\c&H00FFFFFF&}É
+Dialogue: 0,0:00:01.33,0:00:01.36,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}A {\c&H00FFFFFF&}VERDADE {\c&H0022FF&\fscx110\fscy110}É{\r}
+Dialogue: 0,0:00:01.36,0:00:01.39,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}QUE{\r} {\c&H00FFFFFF&}OS {\c&H00FFFFFF&}MAIORES
+Dialogue: 0,0:00:01.39,0:00:01.42,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}QUE {\c&H0022FF&\fscx110\fscy110}OS{\r} {\c&H00FFFFFF&}MAIORES
+Dialogue: 0,0:00:01.42,0:00:01.45,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}QUE {\c&H00FFFFFF&}OS {\c&H0022FF&\fscx110\fscy110}MAIORES{\r}
+Dialogue: 0,0:00:01.45,0:00:01.48,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}MESTRES{\r} {\c&H00FFFFFF&}APLICAM {\c&H00FFFFFF&}O
+Dialogue: 0,0:00:01.48,0:00:01.52,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}MESTRES {\c&H0022FF&\fscx110\fscy110}APLICAM{\r} {\c&H00FFFFFF&}O
+Dialogue: 0,0:00:01.52,0:00:01.55,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}MESTRES {\c&H00FFFFFF&}APLICAM {\c&H0022FF&\fscx110\fscy110}O{\r}
+Dialogue: 0,0:00:01.55,0:00:01.58,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}BÁSICO{\r} {\c&H00FFFFFF&}COM {\c&H00FFFFFF&}PERFEIÇÃO
+Dialogue: 0,0:00:01.58,0:00:01.61,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}BÁSICO {\c&H0022FF&\fscx110\fscy110}COM{\r} {\c&H00FFFFFF&}PERFEIÇÃO
+Dialogue: 0,0:00:01.61,0:00:01.64,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}BÁSICO {\c&H00FFFFFF&}COM {\c&H0022FF&\fscx110\fscy110}PERFEIÇÃO{\r}
+Dialogue: 0,0:00:01.64,0:00:01.67,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}ABSOLUTA{\r} {\c&H00FFFFFF&}DIA {\c&H00FFFFFF&}APÓS
+Dialogue: 0,0:00:01.67,0:00:01.70,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}ABSOLUTA {\c&H0022FF&\fscx110\fscy110}DIA{\r} {\c&H00FFFFFF&}APÓS
+Dialogue: 0,0:00:01.70,0:00:01.73,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}ABSOLUTA {\c&H00FFFFFF&}DIA {\c&H0022FF&\fscx110\fscy110}APÓS{\r}
+Dialogue: 0,0:00:01.73,0:00:01.76,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}DIA{\r} {\c&H00FFFFFF&}E {\c&H00FFFFFF&}SE
+Dialogue: 0,0:00:01.76,0:00:01.79,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}DIA {\c&H0022FF&\fscx110\fscy110}E{\r} {\c&H00FFFFFF&}SE
+Dialogue: 0,0:00:01.79,0:00:01.82,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}DIA {\c&H00FFFFFF&}E {\c&H0022FF&\fscx110\fscy110}SE{\r}
+Dialogue: 0,0:00:01.82,0:00:01.85,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}VOCÊ{\r} {\c&H00FFFFFF&}APLICAR {\c&H00FFFFFF&}ESSA
+Dialogue: 0,0:00:01.85,0:00:01.88,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}VOCÊ {\c&H0022FF&\fscx110\fscy110}APLICAR{\r} {\c&H00FFFFFF&}ESSA
+Dialogue: 0,0:00:01.88,0:00:01.91,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}VOCÊ {\c&H00FFFFFF&}APLICAR {\c&H0022FF&\fscx110\fscy110}ESSA{\r}
+Dialogue: 0,0:00:01.91,0:00:01.94,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}MESMA{\r} {\c&H00FFFFFF&}MENTALIDADE {\c&H00FFFFFF&}A
+Dialogue: 0,0:00:01.94,0:00:01.97,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}MESMA {\c&H0022FF&\fscx110\fscy110}MENTALIDADE{\r} {\c&H00FFFFFF&}A
+Dialogue: 0,0:00:01.97,0:00:02.00,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}MESMA {\c&H00FFFFFF&}MENTALIDADE {\c&H0022FF&\fscx110\fscy110}A{\r}
+Dialogue: 0,0:00:02.00,0:00:02.03,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}PARTIR{\r} {\c&H00FFFFFF&}DE {\c&H00FFFFFF&}HOJE
+Dialogue: 0,0:00:02.03,0:00:02.06,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}PARTIR {\c&H0022FF&\fscx110\fscy110}DE{\r} {\c&H00FFFFFF&}HOJE
+Dialogue: 0,0:00:02.06,0:00:02.09,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}PARTIR {\c&H00FFFFFF&}DE {\c&H0022FF&\fscx110\fscy110}HOJE{\r}
+Dialogue: 0,0:00:02.09,0:00:02.12,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}VOCÊ{\r} {\c&H00FFFFFF&}VAI {\c&H00FFFFFF&}NOTAR
+Dialogue: 0,0:00:02.12,0:00:02.15,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}VOCÊ {\c&H0022FF&\fscx110\fscy110}VAI{\r} {\c&H00FFFFFF&}NOTAR
+Dialogue: 0,0:00:02.15,0:00:02.18,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}VOCÊ {\c&H00FFFFFF&}VAI {\c&H0022FF&\fscx110\fscy110}NOTAR{\r}
+Dialogue: 0,0:00:02.18,0:00:02.21,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}A{\r} {\c&H00FFFFFF&}DIFERENÇA {\c&H00FFFFFF&}IMEDIATAMENTE
+Dialogue: 0,0:00:02.21,0:00:02.24,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}A {\c&H0022FF&\fscx110\fscy110}DIFERENÇA{\r} {\c&H00FFFFFF&}IMEDIATAMENTE
+Dialogue: 0,0:00:02.24,0:00:02.27,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}A {\c&H00FFFFFF&}DIFERENÇA {\c&H0022FF&\fscx110\fscy110}IMEDIATAMENTE{\r}
+Dialogue: 0,0:00:02.27,0:00:02.30,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}NA{\r} {\c&H00FFFFFF&}SUA {\c&H00FFFFFF&}PERFORMANCE
+Dialogue: 0,0:00:02.30,0:00:02.33,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}NA {\c&H0022FF&\fscx110\fscy110}SUA{\r} {\c&H00FFFFFF&}PERFORMANCE
+Dialogue: 0,0:00:02.33,0:00:02.36,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}NA {\c&H00FFFFFF&}SUA {\c&H0022FF&\fscx110\fscy110}PERFORMANCE{\r}
+Dialogue: 0,0:00:02.36,0:00:02.39,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}DEIXA{\r} {\c&H00FFFFFF&}SEU {\c&H00FFFFFF&}LIKE
+Dialogue: 0,0:00:02.39,0:00:02.42,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}DEIXA {\c&H0022FF&\fscx110\fscy110}SEU{\r} {\c&H00FFFFFF&}LIKE
+Dialogue: 0,0:00:02.42,0:00:02.45,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}DEIXA {\c&H00FFFFFF&}SEU {\c&H0022FF&\fscx110\fscy110}LIKE{\r}
+Dialogue: 0,0:00:02.45,0:00:02.48,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}COMENTA{\r} {\c&H00FFFFFF&}QUEM {\c&H00FFFFFF&}JOGOU
+Dialogue: 0,0:00:02.48,0:00:02.52,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}COMENTA {\c&H0022FF&\fscx110\fscy110}QUEM{\r} {\c&H00FFFFFF&}JOGOU
+Dialogue: 0,0:00:02.52,0:00:02.55,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}COMENTA {\c&H00FFFFFF&}QUEM {\c&H0022FF&\fscx110\fscy110}JOGOU{\r}
+Dialogue: 0,0:00:02.55,0:00:02.58,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}MAIS{\r} {\c&H00FFFFFF&}E {\c&H00FFFFFF&}SE
+Dialogue: 0,0:00:02.58,0:00:02.61,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}MAIS {\c&H0022FF&\fscx110\fscy110}E{\r} {\c&H00FFFFFF&}SE
+Dialogue: 0,0:00:02.61,0:00:02.64,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}MAIS {\c&H00FFFFFF&}E {\c&H0022FF&\fscx110\fscy110}SE{\r}
+Dialogue: 0,0:00:02.64,0:00:02.67,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}INSCREVE{\r} {\c&H00FFFFFF&}NO {\c&H00FFFFFF&}CANAL
+Dialogue: 0,0:00:02.67,0:00:02.70,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}INSCREVE {\c&H0022FF&\fscx110\fscy110}NO{\r} {\c&H00FFFFFF&}CANAL
+Dialogue: 0,0:00:02.70,0:00:02.73,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}INSCREVE {\c&H00FFFFFF&}NO {\c&H0022FF&\fscx110\fscy110}CANAL{\r}
+Dialogue: 0,0:00:02.73,0:00:02.76,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}DAVI{\r} {\c&H00FFFFFF&}RIAN {\c&H00FFFFFF&}FUT
+Dialogue: 0,0:00:02.76,0:00:02.79,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}DAVI {\c&H0022FF&\fscx110\fscy110}RIAN{\r} {\c&H00FFFFFF&}FUT
+Dialogue: 0,0:00:02.79,0:00:02.82,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}DAVI {\c&H00FFFFFF&}RIAN {\c&H0022FF&\fscx110\fscy110}FUT{\r}
+Dialogue: 0,0:00:02.82,0:00:02.85,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}PARA{\r} {\c&H00FFFFFF&}NÃO {\c&H00FFFFFF&}PERDER
+Dialogue: 0,0:00:02.85,0:00:02.88,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}PARA {\c&H0022FF&\fscx110\fscy110}NÃO{\r} {\c&H00FFFFFF&}PERDER
+Dialogue: 0,0:00:02.88,0:00:02.91,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}PARA {\c&H00FFFFFF&}NÃO {\c&H0022FF&\fscx110\fscy110}PERDER{\r}
+Dialogue: 0,0:00:02.91,0:00:02.94,HormoziMain,,0,0,0,,{\c&H0022FF&\fscx110\fscy110}OS{\r} {\c&H00FFFFFF&}PRÓXIMOS {\c&H00FFFFFF&}VÍDEOS
+Dialogue: 0,0:00:02.94,0:00:02.97,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}OS {\c&H0022FF&\fscx110\fscy110}PRÓXIMOS{\r} {\c&H00FFFFFF&}VÍDEOS
+Dialogue: 0,0:00:02.97,0:00:03.00,HormoziMain,,0,0,0,,{\c&H00FFFFFF&}OS {\c&H00FFFFFF&}PRÓXIMOS {\c&H0022FF&\fscx110\fscy110}VÍDEOS{\r}

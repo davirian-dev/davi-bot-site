@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+
+  <meta name="color-scheme" content="dark">
+  <meta name="darkreader-lock">
+
+  <!-- Favicon e Ícones para Abas do Navegador -->
+  <link rel="icon" type="image/png" sizes="32x32" href="https://davi-bot-site.vercel.app/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://davi-bot-site.vercel.app/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://davi-bot-site.vercel.app/assets/apple-touch-icon.png">
+  <link rel="shortcut icon" href="https://davi-bot-site.vercel.app/assets/favicon-32x32.png">
+
+  <!-- Open Graph / Meta Preview para WhatsApp, Telegram e Redes Sociais -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://davi-bot-site.vercel.app/">
+  <meta property="og:title" content="Davi Bot YT — O Estúdio Autônomo com IA para Criadores">
+  <meta property="og:description" content="Automação inteligente de cortes para YouTube Shorts, legendas Whisper neurais e geração de thumbnails.">
+  <meta property="og:image" content="https://davi-bot-site.vercel.app/assets/og_preview_1200x630.jpg">
+  <meta property="og:image:secure_url" content="https://davi-bot-site.vercel.app/assets/og_preview_1200x630.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Davi Bot YT">
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://davi-bot-site.vercel.app/">
+  <meta name="twitter:title" content="Davi Bot YT — O Estúdio Autônomo com IA para Criadores">
+  <meta name="twitter:description" content="Automação inteligente de cortes para YouTube Shorts, legendas Whisper neurais e geração de thumbnails.">
+  <meta name="twitter:image" content="https://davi-bot-site.vercel.app/assets/og_preview_1200x630.jpg">
+<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Davi Bot YT — O Estúdio Autônomo com IA para Criadores de Vídeo</title>
+    <meta name="description" content="Plataforma de inteligência artificial para automação de vídeos, legendas dinâmicas, pacote CapCut Pro, automação diária programada e SEO viral para YouTube, TikTok e Reels.">
+    
+    <!-- Open Graph / Redes Sociais -->
+
+    <!-- Favicon -->
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#070A11',
+                            card: '#0D121F',
+                            border: '#1A233A',
+                            purple: '#8B5CF6',
+                            indigo: '#6366F1',
+                            cyan: '#06B6D4'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        heading: ['Syne', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #070A11;
+            color: #E2E8F0;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.18) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.12) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        .glow-neon {
+            box-shadow: 0 0 45px -5px rgba(139, 92, 246, 0.35);
+        }
+        .glow-cyan {
+            box-shadow: 0 0 35px -5px rgba(6, 182, 212, 0.3);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #A78BFA 0%, #38BDF8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-hover:hover {
+            transform: translateY(-3px);
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 15px 35px -10px rgba(139, 92, 246, 0.25);
+        }
+    </style>
+
+  <link rel="canonical" href="https://davi-bot-site.vercel.app/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Davi Bot SaaS",
+    "operatingSystem": "All",
+    "applicationCategory": "MultimediaApplication",
+    "description": "Automação inteligente para corte, renderização e transcrição de vídeos curtos com IA.",
+    "url": "https://davi-bot-site.vercel.app/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "BRL"
+    }
+  }
+  </script>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-purple-500 selection:text-white">
+
+    <!-- Top Alert Bar -->
+    <div class="bg-gradient-to-r from-purple-900/60 via-indigo-900/60 to-cyan-900/60 border-b border-purple-500/20 py-2 px-4 text-center text-xs font-medium text-slate-200 flex items-center justify-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span><strong>Servidor Online:</strong> Painel do Estúdio conectado via Cloudflare Tunnel e pronto para uso ao vivo!</span>
+        <a href="#painel-ao-vivo" class="text-cyan-300 underline font-bold hover:text-white ml-1">Ver Painel Ao Vivo &rarr;</a>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-[#070A11]/85 border-b border-brand-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-cyan-500 flex items-center justify-center text-white text-xl shadow-lg group-hover:scale-105 transition-transform">
+                    🤖
+                </div>
+                <div>
+                    <span class="font-heading font-extrabold text-white text-lg block leading-tight">DAVI BOT</span>
+                    <span class="text-[10px] text-purple-400 font-mono tracking-widest font-bold">CREATOR AI STUDIO</span>
+                </div>
+            </a>
+
+            <!-- Menu Desktop -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+                <a href="#painel-ao-vivo" class="text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-1.5 font-bold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Painel Ao Vivo
+                </a>
+                <a href="#automacao-diaria" class="hover:text-white transition-colors">Automação Diária</a>
+                <a href="#capcut-pro" class="hover:text-white transition-colors flex items-center gap-1">
+                    <span>🎬</span> CapCut Pro
+                </a>
+                <a href="#recursos" class="hover:text-white transition-colors">Recursos</a>
+                <a href="#instalacao-ia" class="hover:text-white transition-colors">Instalar com IA ⚡</a>
+                <a href="#multiplataforma" class="hover:text-white transition-colors">Download</a>
+            </nav>
+
+            <!-- Ações -->
+            <div class="flex items-center gap-3">
+                <a href="./painel/" target="_blank" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-emerald-600/30 transition-all hover:scale-105">
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    <span>Abrir Painel</span>
+                </a>
+                <a href="#instalacao-ia" class="hidden sm:flex px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs sm:text-sm items-center gap-2 shadow-lg shadow-purple-600/30 transition-all hover:scale-105">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>Prompt IA</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-12 pb-20 sm:pt-20 sm:pb-24 overflow-hidden">
+        <!-- Teaser de Tecnologia em Loop Silencioso de Fundo (AI Video Studio) -->
+        <video class="absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none mix-blend-screen" autoplay muted loop playsinline preload="metadata">
+            <source src="./assets/videos/teaser_holographic_timeline.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#070A11] via-transparent to-[#070A11] pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center relative z-10">
+            
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>FastAPI 0.162.5 + Cloudflare Tunnel + CapCut Pro Bundle + Automação 24h</span>
+            </div>
+
+            <!-- Título Principal -->
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-heading font-extrabold text-white tracking-tight leading-[1.15] mb-6 max-w-4xl mx-auto">
+                O Estúdio Autônomo com <span class="gradient-text">Inteligência Artificial</span> que Produz Vídeos Sozinho.
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-10 max-w-2xl mx-auto">
+                Do radar de tendências das últimas 24h até o pacote pronto para o <strong>CapCut Pro</strong>: roteiro viral, locução neural de estúdio, capas A/B com IA, legendas automáticas e comentários de SEO fixados no YouTube.
+            </p>
+
+            <!-- Botoes de Ação -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+                <a href="#painel-ao-vivo" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-xl shadow-emerald-600/30 transition-all hover:scale-105">
+                    <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+                    <span>Acessar Painel Online (Demo Ao Vivo)</span>
+                </a>
+
+                <a href="#automacao-diaria" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-xl shadow-purple-600/30 transition-all hover:scale-105">
+                    <i data-lucide="clock" class="w-5 h-5"></i>
+                    <span>Ver Automação Diária</span>
+                </a>
+
+                <a href="./assets/davi_bot_instalador.zip" download class="w-full sm:w-auto px-6 py-4 rounded-xl bg-brand-card border border-brand-border hover:border-slate-500 text-slate-200 font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all hover:bg-[#12192B]">
+                    <i data-lucide="download" class="w-5 h-5 text-cyan-400"></i>
+                    <span>Baixar ZIP</span>
+                </a>
+            </div>
+
+            <!-- Vídeo Demonstrativo do Davi Bot em Ação -->
+            <div class="max-w-3xl mx-auto mb-12 rounded-3xl overflow-hidden border-2 border-purple-500/40 shadow-2xl shadow-purple-600/20 bg-black aspect-video relative group">
+                <video controls playsinline preload="metadata" class="w-full h-full object-cover">
+                    <source src="./assets/videos/davi_bot_demo.mp4" type="video/mp4">
+                </video>
+                <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-purple-600/80 text-white text-[10px] font-bold uppercase tracking-wider backdrop-blur-md pointer-events-none flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Demonstração Oficial (1 min)
+                </div>
+            </div>
+
+            <!-- Métricas em Destaque -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
+                <div class="p-4 rounded-2xl bg-brand-card/70 border border-brand-border">
+                    <div class="text-2xl font-bold font-heading text-white">100%</div>
+                    <div class="text-xs text-slate-400 mt-1">Autônomo com Agendador</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-brand-card/70 border border-brand-border">
+                    <div class="text-2xl font-bold font-heading text-emerald-400">0 Shadowban</div>
+                    <div class="text-xs text-slate-400 mt-1">Exportação Segura ZIP</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-brand-card/70 border border-brand-border">
+                    <div class="text-2xl font-bold font-heading text-purple-400">CapCut Pro</div>
+                    <div class="text-xs text-slate-400 mt-1">Workflow 9:16 + 4K</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-brand-card/70 border border-brand-border">
+                    <div class="text-2xl font-bold font-heading text-cyan-400">12 Redes</div>
+                    <div class="text-xs text-slate-400 mt-1">Multiplataforma Completo</div>
+                </div>
+            </div>
+
+            <!-- Grade de Ícones das 12 Redes Suportadas -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs font-semibold text-slate-300 max-w-4xl mx-auto">
+                <span class="px-3 py-1.5 rounded-xl bg-brand-card border border-brand-border flex items-center gap-1.5">
+                    <span class="text-red-500 font-bold">▶️</span> YouTube Shorts & Longo
+                </span>
+                <span class="px-3 py-1.5 rounded-xl bg-brand-card border border-brand-border flex items-center gap-1.5">
+                    <span class="text-pink-400 font-bold">🎵</span> TikTok
+                </span>
+                <span class="px-3 py-1.5 rounded-xl bg-brand-card border border-brand-border flex items-center gap-1.5">
+                    <span class="text-fuchsia-400 font-bold">📸</span> Instagram Reels
+                </span>
+                <span class="px-3 py-1.5 rounded-xl bg-brand-card border border-brand-border flex items-center gap-1.5">
+                    <span class="text-amber-400 font-bold">⚡</span> Kwai
+                </span>
+                <span class="px-3 py-1.5 rounded-xl bg-brand-card border border-brand-border flex items-center gap-1.5">
+                    <span class="text-blue-500 font-bold">👥</span> Facebook Reels
+                </span>
+                <span class="px-3 py-1.5 rounded-xl bg-brand-card border border-brand-border flex items-center gap-1.5">
+                    <span class="text-slate-100 font-bold">𝕏</span> X (Twitter)
+                </span>
+                <span class="px-3 py-1.5 rounded-xl bg-brand-card border border-brand-border flex items-center gap-1.5">
+                    <span class="text-violet-400 font-bold">🧵</span> Threads
+                </span>
+                <span class="px-3 py-1.5 rounded-xl bg-brand-card border border-brand-border flex items-center gap-1.5">
+                    <span class="text-sky-400 font-bold">💼</span> LinkedIn
+                </span>
+                <span class="px-3 py-1.5 rounded-xl bg-brand-card border border-brand-border flex items-center gap-1.5">
+                    <span class="text-blue-400 font-bold">✈️</span> Telegram VIP
+                </span>
+                <span class="px-3 py-1.5 rounded-xl bg-brand-card border border-brand-border flex items-center gap-1.5">
+                    <span class="text-emerald-400 font-bold">💬</span> WhatsApp Status
+                </span>
+                <span class="px-3 py-1.5 rounded-xl bg-brand-card border border-brand-border flex items-center gap-1.5">
+                    <span class="text-rose-500 font-bold">📌</span> Pinterest
+                </span>
+                <span class="px-3 py-1.5 rounded-xl bg-brand-card border border-brand-border flex items-center gap-1.5">
+                    <span class="text-green-500 font-bold">🎧</span> Spotify Podcast
+                </span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SEÇÃO: 🖥️ PAINEL DO ESTÚDIO AO VIVO (DEMONSTRAÇÃO REAL) -->
+    <section class="py-16 border-t border-brand-border bg-[#05070D]" id="painel-ao-vivo">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold mb-3">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Instância em Execução • Conectada via Cloudflare</span>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-white">
+                        Painel do Estúdio <span class="gradient-text">Ao Vivo</span>
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-2xl">
+                        Veja o painel real em ação. Você pode explorar os canais, gerar roteiros com IA, disparar locuções neurais e baixar pacotes prontos para o CapCut Pro.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <a href="/painel/" target="_blank" class="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-emerald-600/30 transition-all hover:scale-105">
+                        <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                        <span>Abrir Painel em Tela Cheia</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Moldura de Navegador para o Painel -->
+            <div class="rounded-2xl border border-brand-border bg-[#0B0F19] shadow-2xl overflow-hidden glow-neon">
+                <!-- Barra Superior do Navegador -->
+                <div class="bg-[#080B12] px-4 py-3 border-b border-brand-border flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-amber-500/80 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
+                    </div>
+                    
+                    <div class="flex-1 max-w-lg mx-4">
+                        <div class="bg-[#121826] border border-brand-border rounded-lg px-3 py-1.5 text-xs font-mono text-slate-300 flex items-center justify-between">
+                            <span class="flex items-center gap-1.5 truncate">
+                                <i data-lucide="lock" class="w-3 h-3 text-emerald-400 flex-shrink-0"></i>
+                                <span class="text-emerald-400 font-bold">https://</span>davi-bot-site.vercel.app/painel
+                            </span>
+                            <span class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-bold uppercase">Online</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 text-slate-400 text-xs">
+                        <a href="/painel/" target="_blank" title="Abrir em Nova Aba" class="hover:text-white transition-colors p-1">
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Iframe do Painel com Fallback Amigável -->
+                <div class="relative w-full bg-[#0B0F19]" style="height: 720px;">
+                    <iframe 
+                        src="./painel/" 
+                        title="Davi Bot SaaS Studio Live Dashboard"
+                        class="w-full h-full border-0"
+                        loading="lazy"
+                        allow="clipboard-write; camera; microphone">
+                    </iframe>
+
+                    <!-- Barra Flutuante de Ação Rápida -->
+                    <div class="absolute bottom-4 left-4 right-4 sm:left-auto sm:right-6 bg-brand-dark/95 backdrop-blur-md p-3.5 rounded-xl border border-white/10 shadow-2xl flex items-center justify-between sm:justify-start gap-4">
+                        <div class="text-xs">
+                            <span class="font-bold text-white block">Quer editar no seu celular ou PC?</span>
+                            <span class="text-slate-400 text-[11px]">Você pode acessar o mesmo painel de qualquer lugar.</span>
+                        </div>
+                        <a href="/painel/" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center gap-1.5 flex-shrink-0">
+                            <span>Acessar Direto</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SEÇÃO: ⏰ AUTOMAÇÃO DIÁRIA PROGRAMADA & CAPCUT PRO -->
+    <section class="py-20 border-t border-brand-border bg-brand-card/30" id="automacao-diaria">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">Sem Trabalho Repetitivo</span>
+                <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-white mt-3 mb-4">
+                    Automação Diária Programada: Seu Canal Produz Sozinho
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Você escolhe as tarefas e o horário. O robô acorda todo dia, pesquisa os assuntos mais quentes e deixa o pacote pronto esperando por você.
+                </p>
+            </div>
+
+            <!-- Grade dos 6 Pilares da Automação Diária -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                
+                <!-- Pilar 1 -->
+                <div class="p-6 rounded-2xl bg-brand-card border border-brand-border card-hover transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center mb-4 text-xl">
+                        🔥
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">1. Caçador de Tendências 24h</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        O bot pesquisa o Google Trends e a busca do YouTube nas últimas 24 horas para capturar a pauta número 1 mais falada do seu nicho.
+                    </p>
+                </div>
+
+                <!-- Pilar 2 -->
+                <div class="p-6 rounded-2xl bg-brand-card border border-brand-border card-hover transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex items-center justify-center mb-4 text-xl">
+                        🎬
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">2. Roteiro & Locução Neural</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Cria o roteiro com gancho magnético nos primeiros 3 segundos e sintetiza a locução falada com áudio natural em português de estúdio.
+                    </p>
+                </div>
+
+                <!-- Pilar 3 -->
+                <div class="p-6 rounded-2xl bg-brand-card border border-brand-border card-hover transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mb-4 text-xl">
+                        🎨
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">3. Miniaturas A/B com IA</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Gera duas opções de capas em alta resolução com a foto real do criador integrada e iluminação dramática que maximiza o clique (CTR).
+                    </p>
+                </div>
+
+                <!-- Pilar 4 -->
+                <div class="p-6 rounded-2xl bg-brand-card border border-brand-border card-hover transition-all" id="capcut-pro">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-4 text-xl">
+                        📦
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">4. Pacote CapCut Pro (ZIP)</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Compacta vídeo base, áudio limpo, capas e arquivo <code class="text-xs bg-slate-900 px-1 py-0.5 rounded text-emerald-300 font-mono">METADATA_SOCIAL.txt</code> com as descrições e hashtags para arrastar no CapCut Pro.
+                    </p>
+                </div>
+
+                <!-- Pilar 5 -->
+                <div class="p-6 rounded-2xl bg-brand-card border border-brand-border card-hover transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center mb-4 text-xl">
+                        💬
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">5. Comentário Estratégico Fixado</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Prepara a pergunta instigante perfeita para fixar no topo do YouTube, incentivando o público a responder e disparando o algoritmo.
+                    </p>
+                </div>
+
+                <!-- Pilar 6 -->
+                <div class="p-6 rounded-2xl bg-brand-card border border-brand-border card-hover transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center mb-4 text-xl">
+                        🧪
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">6. Otimizador A/B Autônomo</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Monitora o vídeo após o lançamento: se a capa A tiver taxa de cliques menor que 4%, o bot troca para a capa B automaticamente no YouTube!
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Banner CapCut Pro Workflow -->
+            <div class="rounded-3xl bg-gradient-to-r from-purple-950/60 via-brand-card to-emerald-950/40 border border-purple-500/30 p-8 sm:p-10 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8">
+                <div>
+                    <span class="text-xs font-bold text-emerald-400 tracking-wider uppercase">Fluxo de Trabalho Perfeito</span>
+                    <h3 class="text-2xl sm:text-3xl font-heading font-extrabold text-white mt-1 mb-3">
+                        Davi Bot + CapCut Pro = Vídeos Virais em 2 Minutos
+                    </h3>
+                    <p class="text-sm text-slate-300 leading-relaxed max-w-xl mb-4">
+                        O Davi Bot faz todo o trabalho pesado (pesquisa, roteiro, voz neural e capas). Você só arrasta o pacote no CapCut Pro, aplica as <strong>Legendas Automáticas com Estilo Pro</strong>, insere alguns B-rolls e exporta em 4K!
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs font-mono text-slate-300">
+                        <span class="bg-black/50 px-2.5 py-1 rounded border border-white/10">🎬 Formato 9:16 Vertical</span>
+                        <span class="bg-black/50 px-2.5 py-1 rounded border border-white/10">✨ Smart Cutout</span>
+                        <span class="bg-black/50 px-2.5 py-1 rounded border border-white/10">⚡ 60 FPS / 4K</span>
+                    </div>
+                </div>
+
+                <div class="flex-shrink-0">
+                    <a href="/painel/" target="_blank" class="px-6 py-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-purple-600/30 transition-all hover:scale-105">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Gerar Pacote Agora</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Seção: Instalação Automática via IA (O Grande Destaque!) -->
+    <section class="py-20 border-t border-brand-border bg-brand-card/40" id="instalacao-ia">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold tracking-widest text-cyan-400 uppercase bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">Sem Instalação Manual</span>
+                <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-white mt-3 mb-4">Instale em 1 Clique com Qualquer IA</h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Cole o prompt abaixo no <strong>Google Antigravity</strong>, <strong>ChatGPT</strong>, <strong>Claude Code</strong>, <strong>Cloud Code</strong> ou <strong>Cursor</strong> e ele instala todo o software sozinho na sua máquina!
+                </p>
+            </div>
+
+            <!-- Caixa de Código do Prompt -->
+            <div class="relative rounded-2xl bg-[#030509] border border-brand-border p-5 sm:p-6 shadow-2xl">
+                <div class="flex items-center justify-between pb-3 mb-4 border-b border-brand-border text-xs text-slate-400 font-mono">
+                    <span class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-purple-500 animate-pulse"></span>
+                        <span>prompt-instalacao-automatica.md</span>
+                    </span>
+                    <button id="btn-copy-prompt" onclick="copiarPromptIA()" class="px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center gap-1.5 transition-all">
+                        <i data-lucide="copy" class="w-3.5 h-3.5" id="copy-icon"></i>
+                        <span id="copy-text">Copiar Prompt</span>
+                    </button>
+                </div>
+
+                <pre id="prompt-code" class="text-xs sm:text-sm font-mono text-slate-300 leading-relaxed overflow-x-auto whitespace-pre-wrap">Você é meu assistente sênior de programação. Instale e execute o projeto Davi Bot YT na minha máquina de forma 100% autônoma:
+1. Clone o repositório oficial: git clone https://github.com/davirian-dev/davi-bot.git && cd davi-bot
+2. Crie e ative um ambiente virtual python: python3 -m venv video_env && source video_env/bin/activate (ou no Windows: python -m venv video_env && video_env\Scripts\activate)
+3. Instale as dependências: pip install -r requirements.txt
+4. Configure o arquivo de ambiente: cp .env.example .env (ou configure suas credenciais de canal)
+5. Inicie o servidor FastAPI e a esteira de automação: python server_fastapi.py
+6. Valide a rota http://localhost:8000/api/status e me informe o link pronto para acessar no navegador!</pre>
+            </div>
+
+            <!-- Compatibilidade de IAs -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6 text-center text-xs text-slate-400">
+                <div class="p-3 rounded-xl bg-brand-dark border border-brand-border flex items-center justify-center gap-2">
+                    <span>⚡ Google Antigravity</span>
+                </div>
+                <div class="p-3 rounded-xl bg-brand-dark border border-brand-border flex items-center justify-center gap-2">
+                    <span>🤖 ChatGPT Terminal</span>
+                </div>
+                <div class="p-3 rounded-xl bg-brand-dark border border-brand-border flex items-center justify-center gap-2">
+                    <span>🔮 Claude Code</span>
+                </div>
+                <div class="p-3 rounded-xl bg-brand-dark border border-brand-border flex items-center justify-center gap-2">
+                    <span>💻 Cloud Code / Cursor</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Esteira de Automação Visual (Pipeline 5 Etapas) -->
+    <section class="py-20 border-t border-brand-border bg-gradient-to-b from-[#05070D] to-brand-card/20" id="esteira">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-widest text-cyan-400 uppercase bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">Fluxo Autônomo 100% IA</span>
+                <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-white mt-3 mb-4">Como a Esteira Transforma 1 Vídeo em 10 Cortes Virais</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Do link bruto do YouTube até a publicação com legenda, dublagem e notificação automática no WhatsApp.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4 relative">
+                <!-- Step 1 -->
+                <div class="p-5 rounded-2xl bg-brand-card border border-brand-border relative overflow-hidden group hover:border-cyan-500/50 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 font-bold flex items-center justify-center mb-4 text-base border border-cyan-500/30">
+                        1
+                    </div>
+                    <h4 class="text-base font-bold text-white mb-1">Coleta & Download</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Captura vídeos em alta resolução (1080p/4K) ou recebe seus arquivos brutos via upload.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="p-5 rounded-2xl bg-brand-card border border-brand-border relative overflow-hidden group hover:border-purple-500/50 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 font-bold flex items-center justify-center mb-4 text-base border border-purple-500/30">
+                        2
+                    </div>
+                    <h4 class="text-base font-bold text-white mb-1">Whisper Turbo</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Transcreve e gera legendas dinâmicas palavra por palavra com sincronismo perfeito.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="p-5 rounded-2xl bg-brand-card border border-brand-border relative overflow-hidden group hover:border-indigo-500/50 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 font-bold flex items-center justify-center mb-4 text-base border border-indigo-500/30">
+                        3
+                    </div>
+                    <h4 class="text-base font-bold text-white mb-1">Voice Studio</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Clonagem de voz neural ou dublagem nativa em Inglês e Espanhol para monetizar no exterior.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="p-5 rounded-2xl bg-brand-card border border-brand-border relative overflow-hidden group hover:border-amber-500/50 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 font-bold flex items-center justify-center mb-4 text-base border border-amber-500/30">
+                        4
+                    </div>
+                    <h4 class="text-base font-bold text-white mb-1">SEO & Cover AI</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Thumbnails com alta atração visual e tags ranqueadas no limite oficial de 500 caracteres.
+                    </p>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="p-5 rounded-2xl bg-brand-card border border-brand-border relative overflow-hidden group hover:border-emerald-500/50 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 font-bold flex items-center justify-center mb-4 text-base border border-emerald-500/30">
+                        5
+                    </div>
+                    <h4 class="text-base font-bold text-white mb-1">Disparo WhatsApp</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        O motor <strong>Takeshi Bot</strong> notifica grupos VIP e entrega o vídeo pronto para postar.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Calculadora Interativa de RPM e Ganhos -->
+    <section class="py-20 border-t border-brand-border bg-[#05070D]" id="calculadora-rpm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold tracking-widest text-emerald-400 uppercase bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">Simulador de Faturamento</span>
+                <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-white mt-3 mb-4">Simule Seus Ganhos com Shorts e Reels</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Arraste o controle para estimar a monetização mensal com visualizações geradas pelo Davi Bot.</p>
+            </div>
+
+            <div class="rounded-3xl bg-brand-card border border-brand-border p-6 sm:p-10 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Controles -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-sm font-bold text-white">Visualizações Mensais (Shorts / Vídeos):</label>
+                            <span id="display-views" class="text-base font-extrabold text-cyan-400 font-mono">1.000.000 views</span>
+                        </div>
+                        <input type="range" id="slider-views" min="50000" max="10000000" step="50000" value="1000000" class="w-full accent-cyan-400 cursor-pointer h-2 bg-brand-dark rounded-lg">
+                        <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                            <span>50k</span>
+                            <span>2.5M</span>
+                            <span>5M</span>
+                            <span>10M views</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="text-sm font-bold text-white block mb-2">Nicho do Seu Canal:</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <button type="button" onclick="setNicho('gamer', 0.08, this)" class="nicho-btn px-3 py-2 rounded-xl text-xs font-bold border border-brand-border bg-brand-dark text-slate-300 hover:border-purple-500 transition-all active-nicho">🎮 Gamer</button>
+                            <button type="button" onclick="setNicho('futebol', 0.12, this)" class="nicho-btn px-3 py-2 rounded-xl text-xs font-bold border border-brand-border bg-brand-dark text-slate-300 hover:border-purple-500 transition-all">⚽ Futebol</button>
+                            <button type="button" onclick="setNicho('curiosidades', 0.15, this)" class="nicho-btn px-3 py-2 rounded-xl text-xs font-bold border border-brand-border bg-brand-dark text-slate-300 hover:border-purple-500 transition-all">🧠 Curiosidades</button>
+                            <button type="button" onclick="setNicho('tech', 0.28, this)" class="nicho-btn px-3 py-2 rounded-xl text-xs font-bold border border-brand-border bg-brand-dark text-slate-300 hover:border-purple-500 transition-all">💻 Tech & Finanças</button>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-brand-dark/70 border border-brand-border text-xs text-slate-400 flex items-center gap-3">
+                        <i data-lucide="info" class="w-5 h-5 text-cyan-400 shrink-0"></i>
+                        <span>Cálculo baseado no RPM real de Shorts no Brasil somado à monetização internacional por dublagem multi-idiomas do Davi Bot.</span>
+                    </div>
+                </div>
+
+                <!-- Resultado -->
+                <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-[#0c0d18] to-purple-950/40 p-6 border border-purple-500/30 text-center flex flex-col justify-between">
+                    <span class="text-xs uppercase tracking-wider text-purple-300 font-bold">Projeção Mensal Estimada</span>
+                    
+                    <div class="my-6">
+                        <div class="text-3xl sm:text-4xl font-extrabold text-emerald-400 font-mono tracking-tight" id="display-ganhos-brl">
+                            R$ 1.480,00
+                        </div>
+                        <div class="text-xs text-slate-400 mt-1 font-mono" id="display-ganhos-usd">
+                            ≈ US$ 260.00 / mês
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/557196815876?text=Ol%C3%A1%20Davi!%20Simulei%20no%20site%20e%20quero%20ativar%20o%20Davi%20Bot%20para%20o%20meu%20canal." target="_blank" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-black font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 transition-all hover:scale-105 animate-pulse">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
+                        <span>Ativar Automação Agora</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Recursos Completos -->
+    <section class="py-20 border-t border-brand-border" id="recursos">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-bold tracking-widest text-purple-400 uppercase bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/20">Suíte Completa</span>
+                <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-white mt-3 mb-4">Tudo o que seu canal precisa para explodir</h2>
+                <p class="text-slate-400 text-sm sm:text-base">Projetado por quem vive a criação de conteúdo e entende as métricas reais do algoritmo.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Recurso 1: Voice Studio -->
+                <div class="p-6 rounded-2xl bg-brand-card border border-brand-border card-hover transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex items-center justify-center mb-5 text-xl">
+                        🎙️
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Voice Studio & Sua Voz</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Grave uma amostra de 20 segundos e tenha seus roteiros narrados com o seu próprio tom e sotaque sem precisar regravar.
+                    </p>
+                </div>
+
+                <!-- Recurso 2: Dublagem Global -->
+                <div class="p-6 rounded-2xl bg-brand-card border border-brand-border card-hover transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mb-5 text-xl">
+                        🌐
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Dublagem Multi-idiomas</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Exporte faixas nativas em Inglês, Espanhol e Francês para ativar o recurso de múltiplas faixas de áudio do YouTube e ganhar em dólar.
+                    </p>
+                </div>
+
+                <!-- Recurso 3: Legendas Automáticas -->
+                <div class="p-6 rounded-2xl bg-brand-card border border-brand-border card-hover transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center mb-5 text-xl">
+                        📝
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Legendas com Whisper</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Transcrição automática com alta precisão e sincronização perfeita. Gere arquivos `.srt` prontos para upload direto.
+                    </p>
+                </div>
+
+                <!-- Recurso 4: Termômetro Viral -->
+                <div class="p-6 rounded-2xl bg-brand-card border border-brand-border card-hover transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center mb-5 text-xl">
+                        🔥
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Termômetro Viral & CTR</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Analisa títulos dando notas de 0 a 100 e sugere 3 variações magnéticas com gatilhos de curiosidade e escassez.
+                    </p>
+                </div>
+
+                <!-- Recurso 5: Tags Ranqueadas (500 chars) -->
+                <div class="p-6 rounded-2xl bg-brand-card border border-brand-border card-hover transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-5 text-xl">
+                        🏷️
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Tags Ranqueadas YouTube</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Extrai as palavras-chave mais buscadas respeitando milimetricamente o limite de 500 caracteres do YouTube Studio.
+                    </p>
+                </div>
+
+                <!-- Recurso 6: Calculadora de Monetização -->
+                <div class="p-6 rounded-2xl bg-brand-card border border-brand-border card-hover transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center mb-5 text-xl">
+                        💰
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Calculadora de RPM & Ganhos</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Simule quanto seu canal pode faturar em AdSense e marcas com base nas visualizações mensais e nicho de atuação.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Multiplataforma (Windows, Linux, Mac) -->
+    <section class="py-20 border-t border-brand-border bg-brand-card/20" id="multiplataforma">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="rounded-3xl bg-gradient-to-r from-purple-950/40 via-brand-card to-cyan-950/30 border border-brand-border p-8 sm:p-12 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-8">
+                <div>
+                    <span class="text-xs font-bold text-cyan-400 tracking-wider uppercase">Download Oficial</span>
+                    <h3 class="text-2xl sm:text-3xl font-heading font-extrabold text-white mt-1 mb-3">Rode no seu Computador ou Servidor</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed max-w-lg mb-6">
+                        O Davi Bot vem pronto para ser executado com 2 cliques no Windows (`.bat`) ou com 1 comando no Linux/Mac (`.sh`). Sem precisar configurar bancos de dados complexos.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="./assets/davi_bot_instalador.zip" download class="px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-purple-600/30 transition-all hover:scale-105">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Baixar Instalador ZIP</span>
+                        </a>
+                        <a href="https://github.com/davirian-dev/davi-bot" target="_blank" class="px-6 py-3 rounded-xl bg-brand-dark border border-brand-border hover:border-slate-500 text-slate-300 font-bold text-xs sm:text-sm flex items-center gap-2 transition-all">
+                            <svg class="w-4 h-4 fill-current inline-block" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                            <span>Ver Código no GitHub</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-auto text-center md:text-right bg-brand-dark/80 p-6 rounded-2xl border border-brand-border">
+                    <div class="text-xs text-slate-400 font-mono mb-1">Criado & Mantido por</div>
+                    <div class="text-lg font-bold text-white">Davi Rian</div>
+                    <div class="text-xs text-purple-400 font-mono mb-4">Engenheiro de Software & Creator</div>
+                    <a href="https://wa.me/557196815876?text=Ol%C3%A1%20Davi!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20Davi%20Bot." target="_blank" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center justify-center md:justify-end gap-1">
+                        <span>Falar no WhatsApp</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-10 border-t border-brand-border bg-[#04060A] text-slate-500 text-xs text-center">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                © 2026 <strong>Davi Bot YT</strong> · Desenvolvido por <a href="https://davirian-tech.vercel.app" target="_blank" class="text-purple-400 hover:underline">Davi Rian</a>.
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="/painel/" target="_blank" class="hover:text-emerald-400 flex items-center gap-1 font-bold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Painel Ao Vivo
+                </a>
+                <a href="https://github.com/davirian-dev/davi-bot" target="_blank" class="hover:text-slate-300 flex items-center gap-1">
+                    <svg class="w-4 h-4 fill-current inline-block" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg> GitHub
+                </a>
+                <a href="https://davirian-tech.vercel.app" target="_blank" class="hover:text-slate-300 flex items-center gap-1">
+                    <i data-lucide="external-link" class="w-4 h-4"></i> Portfólio do Criador
+                </a>
+            </div>
+        </div>
+    
+    <footer style="text-align: center; margin-top: 50px; padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.08); font-size: 13px; color: #a1a1aa;">
+      <p style="margin-bottom: 8px;">© 2026 Davi Bot SaaS. Todos os direitos reservados.</p>
+      <div style="display: flex; gap: 16px; justify-content: center;">
+        <a href="/privacidade.html" style="color: #8b5cf6; text-decoration: none;">Política de Privacidade</a>
+        <a href="/termos.html" style="color: #8b5cf6; text-decoration: none;">Termos de Uso</a>
+      </div>
+    </footer>
+</footer>
+
+    <!-- Script de Copiar Prompt e Lucide -->
+    <script>
+        lucide.createIcons();
+
+        // Calculadora de RPM Interativa
+        let currentRpmUsd = 0.08;
+        const usdRate = 5.70;
+        const slider = document.getElementById("slider-views");
+        const displayViews = document.getElementById("display-views");
+        const displayBrl = document.getElementById("display-ganhos-brl");
+        const displayUsd = document.getElementById("display-ganhos-usd");
+
+        function formatarNumero(num) {
+            return num.toLocaleString('pt-BR');
+        }
+
+        function recalcularGanhos() {
+            if (!slider) return;
+            const views = parseInt(slider.value, 10);
+            displayViews.innerText = `${formatarNumero(views)} views`;
+            
+            // Fórmula RPM: (Views / 1000) * RPM
+            const ganhosUsd = (views / 1000) * currentRpmUsd;
+            const ganhosBrl = ganhosUsd * usdRate;
+
+            displayBrl.innerText = `R$ ${ganhosBrl.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            displayUsd.innerText = `≈ US$ ${ganhosUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} / mês`;
+        }
+
+        function setNicho(nicho, rpm, btn) {
+            currentRpmUsd = rpm;
+            document.querySelectorAll(".nicho-btn").forEach(b => {
+                b.classList.remove("border-cyan-400", "text-cyan-300", "bg-brand-dark/90");
+                b.classList.add("border-brand-border", "text-slate-300");
+            });
+            btn.classList.add("border-cyan-400", "text-cyan-300", "bg-brand-dark/90");
+            btn.classList.remove("border-brand-border", "text-slate-300");
+            recalcularGanhos();
+        }
+
+        if (slider) {
+            slider.addEventListener("input", recalcularGanhos);
+            recalcularGanhos();
+        }
+
+        function copiarPromptIA() {
+            const code = document.getElementById("prompt-code").innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const btnText = document.getElementById("copy-text");
+                btnText.innerText = "Copiado com Sucesso! ✓";
+                btnText.parentElement.classList.replace("bg-purple-600", "bg-emerald-600");
+                
+                setTimeout(() => {
+                    btnText.innerText = "Copiar Prompt";
+                    btnText.parentElement.classList.replace("bg-emerald-600", "bg-purple-600");
+                }, 3000);
+            });
+        }
+    </script>
+</body>
+</html>
