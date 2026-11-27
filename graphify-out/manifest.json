@@ -1,0 +1,131 @@
+{
+  "painel/assets/manifest.json": {
+    "mtime": 1795564113.2616324,
+    "seen": 1795721420.8440664,
+    "ast_hash": "b53885e26d4eca02463730374c3fab03",
+    "semantic_hash": "b53885e26d4eca02463730374c3fab03"
+  },
+  "painel/assets/spotify/podcast_fut_20261113_080557_o_maior_erro_da_champions_metadata.json": {
+    "mtime": 1795564113.267768,
+    "seen": 1795721420.8440664,
+    "ast_hash": "f5b5a27b7f5743986262eb8c15cd5afc",
+    "semantic_hash": "f5b5a27b7f5743986262eb8c15cd5afc",
+    "ast_empty": true
+  },
+  "painel/assets/spotify/podcast_fut_20261113_083225_a_verdade_sobre_novo_cont_metadata.json": {
+    "mtime": 1795564113.2707484,
+    "seen": 1795721420.8440664,
+    "ast_hash": "b4167246d53fa6e7db82c13b0b1f869f",
+    "semantic_hash": "b4167246d53fa6e7db82c13b0b1f869f",
+    "ast_empty": true
+  },
+  "painel/assets/spotify/podcast_fut_20261114_105413_epis_dio_teste_spotify_metadata.json": {
+    "mtime": 1795564113.271225,
+    "seen": 1795721420.8440664,
+    "ast_hash": "a789ae2ba1e0252b502c2968c12e5cf6",
+    "semantic_hash": "a789ae2ba1e0252b502c2968c12e5cf6",
+    "ast_empty": true
+  },
+  "painel/assets/sw.js": {
+    "mtime": 1795564113.2732391,
+    "seen": 1795721420.8440664,
+    "ast_hash": "23171a852f9b5e6503afd5de688ece16",
+    "semantic_hash": "23171a852f9b5e6503afd5de688ece16"
+  },
+  "vercel.json": {
+    "mtime": 1795564113.331635,
+    "seen": 1795721420.8440664,
+    "ast_hash": "8cba324bc43c5777a54647c66b69558c",
+    "semantic_hash": "8cba324bc43c5777a54647c66b69558c"
+  },
+  "assets/videos/davi_bot_demo.mp4": {
+    "mtime": 1795564113.182179,
+    "seen": 1795721420.8450694,
+    "ast_hash": "969234a60882093952ca5f94713bdea0",
+    "semantic_hash": "969234a60882093952ca5f94713bdea0"
+  },
+  "assets/videos/teaser_dev_typing.mp4": {
+    "mtime": 1795564113.1846473,
+    "seen": 1795721420.8450694,
+    "ast_hash": "37189ef30b16ac2b2ede3d52adf004d6",
+    "semantic_hash": "37189ef30b16ac2b2ede3d52adf004d6"
+  },
+  "assets/videos/teaser_holographic_timeline.mp4": {
+    "mtime": 1795564113.1905282,
+    "seen": 1795721420.8450694,
+    "ast_hash": "4fe9a6614e91688ff4e01c1a19071bb9",
+    "semantic_hash": "4fe9a6614e91688ff4e01c1a19071bb9"
+  },
+  "assets/videos/teaser_man_studying_code.mp4": {
+    "mtime": 1795564113.1925411,
+    "seen": 1795721420.8450694,
+    "ast_hash": "3850e6905f387b8116aef737bf1b0b0c",
+    "semantic_hash": "3850e6905f387b8116aef737bf1b0b0c"
+  },
+  "assets/videos/teaser_robotic_camera.mp4": {
+    "mtime": 1795564113.1975217,
+    "seen": 1795721420.8450694,
+    "ast_hash": "aa37e0b7239cc7fd166bb4a83d094f9f",
+    "semantic_hash": "aa37e0b7239cc7fd166bb4a83d094f9f"
+  },
+  "assets/videos/teaser_smartphone_notification.mp4": {
+    "mtime": 1795564113.201553,
+    "seen": 1795721420.8450694,
+    "ast_hash": "5f7d6b3654324497fc552193d8e1a665",
+    "semantic_hash": "5f7d6b3654324497fc552193d8e1a665"
+  },
+  "painel/assets/dubbed_audio/dubbing_20261114_042448_dub_en.mp3": {
+    "mtime": 1795564113.2411938,
+    "seen": 1795721420.8460677,
+    "ast_hash": "78796014238082eee305244716685078",
+    "semantic_hash": "78796014238082eee305244716685078"
+  },
+  "painel/assets/dubbed_audio/test_dub_dub_en.mp3": {
+    "mtime": 1795564113.2435472,
+    "seen": 1795721420.8460677,
+    "ast_hash": "a1c173ac1f684d7a2d123985223f31f2",
+    "semantic_hash": "a1c173ac1f684d7a2d123985223f31f2"
+  },
+  "painel/assets/multiplataforma/kwai/live_clip_short_20261113_154705.mp4": {
+    "mtime": 1795564113.2637274,
+    "seen": 1795721420.8460677,
+    "ast_hash": "5cbbee4fab7bd5822f7915b32be6155a",
+    "semantic_hash": "5cbbee4fab7bd5822f7915b32be6155a"
+  },
+  "painel/assets/multiplataforma/reels/live_clip_short_20261113_154705.mp4": {
+    "mtime": 1795564113.2637274,
+    "seen": 1795721420.8460677,
+    "ast_hash": "5cbbee4fab7bd5822f7915b32be6155a",
+    "semantic_hash": "5cbbee4fab7bd5822f7915b32be6155a"
+  },
+  "painel/assets/multiplataforma/shorts/live_clip_short_20261113_154705.mp4": {
+    "mtime": 1795564113.2657523,
+    "seen": 1795721420.8460677,
+    "ast_hash": "5cbbee4fab7bd5822f7915b32be6155a",
+    "semantic_hash": "5cbbee4fab7bd5822f7915b32be6155a"
+  },
+  "painel/assets/multiplataforma/tiktok/live_clip_short_20261113_154705.mp4": {
+    "mtime": 1795564113.2657523,
+    "seen": 1795721420.847068,
+    "ast_hash": "5cbbee4fab7bd5822f7915b32be6155a",
+    "semantic_hash": "5cbbee4fab7bd5822f7915b32be6155a"
+  },
+  "painel/assets/spotify/podcast_fut_20261113_080557_o_maior_erro_da_champions.mp3": {
+    "mtime": 1795564113.267768,
+    "seen": 1795721420.847068,
+    "ast_hash": "6a1f374f7e937cd5d216a60df1805cf6",
+    "semantic_hash": "6a1f374f7e937cd5d216a60df1805cf6"
+  },
+  "painel/assets/spotify/podcast_fut_20261113_083225_a_verdade_sobre_novo_cont.mp3": {
+    "mtime": 1795564113.2697797,
+    "seen": 1795721420.847068,
+    "ast_hash": "6a1f374f7e937cd5d216a60df1805cf6",
+    "semantic_hash": "6a1f374f7e937cd5d216a60df1805cf6"
+  },
+  "painel/assets/spotify/podcast_fut_20261114_105413_epis_dio_teste_spotify.mp3": {
+    "mtime": 1795564113.271225,
+    "seen": 1795721420.848072,
+    "ast_hash": "6a1f374f7e937cd5d216a60df1805cf6",
+    "semantic_hash": "6a1f374f7e937cd5d216a60df1805cf6"
+  }
+}

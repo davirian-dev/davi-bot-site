@@ -1030,6 +1030,18 @@
                 }), { status: 200, headers: { 'Content-Type': 'application/json' } });
             }
 
+            // HYPERFRAMES REEL/SHORT MP4
+            if (url.includes('/api/media/hyperframes-render')) {
+                return new Response(JSON.stringify({
+                    "status": "ok",
+                    "video_url": "./assets/demo_casalzaum_reel.mp4",
+                    "resolution": "1080x1920",
+                    "duration": 14,
+                    "has_voice": true,
+                    "message": "Reel MP4 renderizado via HyperFrames (1080x1920) com locução PT-BR!"
+                }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+            }
+
             // EXPORTAÇÃO E PACOTE CAPCUT
             if (url.includes('/api/media/package-async') || url.includes('/api/media/export-bundle') || url.includes('/api/media/social-copies')) {
                 return new Response(JSON.stringify({
@@ -2278,7 +2290,7 @@ Siga os seguintes passos automatizados:
                     </span>
                 </div>
                 <div id="reference-preview-box" style="display: none; align-items: center; gap: 10px;">
-                    <img id="reference-preview-img" src="" style="height: 38px; width: 68px; object-fit: cover; border-radius: 4px; border: 1px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,0.4);">
+                    <img id="reference-preview-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Pré-visualização de referência" style="height: 38px; width: 68px; object-fit: cover; border-radius: 4px; border: 1px solid var(--accent); box-shadow: 0 2px 6px rgba(0,0,0,0.4);">
                     <span id="reference-filename" style="font-size: 11px; color: var(--text-dim); max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></span>
                     <button class="btn btn-outline" style="padding: 2px 8px; font-size: 11px; color: #ef4444; border-color: #ef4444;" onclick="removeReferenceImage()">✖ Restaurar davi_rosto.png</button>
                 </div>
@@ -2292,6 +2304,7 @@ Siga os seguintes passos automatizados:
                 <button class="btn btn-outline" onclick="generateOnlyVoiceover()">🎙️ 4. Gerar Narração Neural (.wav)</button>
                 <button class="btn btn-success" onclick="startAsyncMediaPackage()">⚡ 5. Gerar Pacote Completo (Zero Cliques)</button>
                 <button class="btn btn-outline" onclick="scrollToCinemaStudio()" style="border-color: #ec4899; color: #f472b6; background: rgba(236, 72, 153, 0.15); font-weight: 700;">🎭 6. Estúdio Avatar Real (MrBeast)</button>
+                <button class="btn btn-outline" id="btn-hyperframes-render" onclick="renderHyperFramesReel()" style="border-color: #d4af37; color: #fde68a; background: rgba(212, 175, 55, 0.16); font-weight: 700;">🎬 7. Renderizar Reel/Short MP4 (HyperFrames)</button>
             </div>
 
             <!-- Caixa de Texto do Roteiro (Com Botão de Copiar) -->
@@ -2326,7 +2339,7 @@ Siga os seguintes passos automatizados:
 
                 <div class="staging-grid">
                     <div>
-                        <img id="preview-thumbnail" class="staging-preview-img" src="" alt="Thumbnail Gerada">
+                        <img id="preview-thumbnail" class="staging-preview-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Thumbnail Gerada">
                     </div>
                     <div class="staging-details">
                         <div>
@@ -2342,6 +2355,14 @@ Siga os seguintes passos automatizados:
                             <div style="margin-top: 6px;">
                                 <audio id="preview-audio" controls style="width: 100%; border-radius: 6px; outline: none;"></audio>
                             </div>
+                        </div>
+
+                        <div id="hyperframes-preview-box" style="display: none; margin-top: 12px; padding: 12px; border-radius: 10px; background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.35);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                <span style="font-size: 12px; font-weight: 700; color: #fde68a;">🎬 Vídeo Renderizado (HyperFrames MP4)</span>
+                                <a id="download-hyperframes-link" href="#" download="reel_hyperframes.mp4" class="btn btn-outline" style="padding: 4px 10px; font-size: 11px; border-color: #d4af37; color: #fde68a;">⬇️ Baixar MP4</a>
+                            </div>
+                            <video id="preview-hyperframes-video" controls playsinline style="width: 100%; max-height: 360px; border-radius: 8px; background: #000;"></video>
                         </div>
 
                         <div class="staging-actions" style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -2495,7 +2516,7 @@ Siga os seguintes passos automatizados:
 
             <!-- Player de Vídeo Cinema (9:16) -->
             <div id="cinema-player-wrapper" style="margin-top: 16px; display: none; text-align: center;">
-                <h4 style="font-size: 13px; color: #f472b6; margin-bottom: 8px; text-align: left;">📱 Pré-visualização do Vídeo Cinema Final:</h4>
+                <h3 style="font-size: 13px; color: #f472b6; margin-bottom: 8px; text-align: left;">📱 Pré-visualização do Vídeo Cinema Final:</h3>
                 <video id="cinema-video-player" controls playsinline style="width: 100%; max-width: 340px; aspect-ratio: 9/16; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.6); border: 2px solid #ec4899; background: #000;"></video>
             </div>
         </div>
@@ -2576,6 +2597,48 @@ Siga os seguintes passos automatizados:
                         </a>
                         <button onclick="showToast('Pack de SFX ativo na pasta: assets/sound_effects/')" class="btn" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #e2e8f0; font-size: 11px; padding: 8px;">
                             🔊 Ver SFX
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4: Postiz (Social Media Scheduler 14 Redes) -->
+                <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                            <strong style="color: #34d399; font-size: 14px;">📡 Postiz (14 Redes Sociais)</strong>
+                            <span class="badge badge-success" style="font-size: 10px;">Self-Host Docker</span>
+                        </div>
+                        <p style="font-size: 12px; color: #cbd5e1; margin: 0 0 10px 0; line-height: 1.4;">
+                            Publicador e agendador automático multicanal (Instagram, TikTok, YouTube, X, Threads, LinkedIn). Orquestrado em Docker com IA integrada.
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <a href="http://localhost:5000" target="_blank" class="btn" style="flex: 1; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #34d399; font-size: 11px; font-weight: 700; text-align: center; text-decoration: none; padding: 8px; border-radius: 6px;">
+                            Abrir Postiz (Porta 5000) ↗
+                        </a>
+                        <button onclick="showToast('Configuração localizada em: C:\\Projetos\\postiz\\docker-compose.yml')" class="btn" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #e2e8f0; font-size: 11px; padding: 8px;" title="Ver caminho local">
+                            📁 Config
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 5: AutoClip (Cortes Verticais com IA) -->
+                <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(236, 72, 153, 0.3); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;">
+                    <div>
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                            <strong style="color: #f472b6; font-size: 14px;">✂️ AutoClip (Cortes 9:16)</strong>
+                            <span class="badge" style="background: rgba(236, 72, 153, 0.2); color: #f472b6; font-size: 10px;">Local AI + FFmpeg</span>
+                        </div>
+                        <p style="font-size: 12px; color: #cbd5e1; margin: 0 0 10px 0; line-height: 1.4;">
+                            Transforma vídeos longos, lives e podcasts em Shorts, Reels e TikToks automáticos com enquadramento facial dinâmico e legendas queimadas.
+                        </p>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button onclick="showToast('Guia de setup pronto em: C:\\Projetos\\autoclip\\INSTALL.md. Execute python app.py para iniciar.')" class="btn" style="flex: 1; background: rgba(236, 72, 153, 0.15); border: 1px solid rgba(236, 72, 153, 0.4); color: #f472b6; font-size: 11px; font-weight: 700; text-align: center; padding: 8px; border-radius: 6px; cursor: pointer;">
+                            Como Iniciar AutoClip ⚡
+                        </button>
+                        <button onclick="showToast('Guia localizado em: C:\\Projetos\\autoclip\\INSTALL.md')" class="btn" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #e2e8f0; font-size: 11px; padding: 8px;" title="Ver guia">
+                            📖 Docs
                         </button>
                     </div>
                 </div>
@@ -4070,6 +4133,62 @@ Siga os seguintes passos automatizados:
                 showToast(json.message || "Pipeline iniciado!");
             } catch (e) {
                 appendTerminalLog(new Date().toLocaleTimeString(), "❌ Falha ao conectar ao servidor!");
+            }
+        }
+
+        // ----------------- 4.1 RENDERIZAR REEL/SHORT MP4 VIA HYPERFRAMES -----------------
+        async function renderHyperFramesReel() {
+            const channel = document.getElementById('script-channel').value;
+            const topic = document.getElementById('script-topic').value || 'Novo Reel Exclusivo';
+            const format = document.getElementById('script-format').value;
+            const btn = document.getElementById('btn-hyperframes-render');
+            const origText = btn ? btn.innerHTML : '';
+
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '⏳ Renderizando MP4...';
+            }
+            appendTerminalLog(new Date().toLocaleTimeString(), `🎬 [HyperFrames] Gerando e renderizando vídeo (${format === 'long' ? '16:9' : '9:16'}) para '${channel}'...`);
+
+            try {
+                const res = await fetch('/api/media/hyperframes-render', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        channel,
+                        title: topic,
+                        format,
+                        script: currentScriptContent || topic
+                    })
+                });
+                const json = await res.json();
+                if (json.video_url) {
+                    const staging = document.getElementById('staging-area');
+                    const box = document.getElementById('hyperframes-preview-box');
+                    const vid = document.getElementById('preview-hyperframes-video');
+                    const dl = document.getElementById('download-hyperframes-link');
+                    if (staging) staging.style.display = 'block';
+                    if (box) box.style.display = 'block';
+                    if (vid) {
+                        vid.src = json.video_url;
+                        vid.load();
+                    }
+                    if (dl) dl.href = json.video_url;
+                    const titleEl = document.getElementById('preview-title');
+                    if (titleEl && (titleEl.textContent === '--' || !titleEl.textContent)) titleEl.textContent = topic;
+                    appendTerminalLog(new Date().toLocaleTimeString(), `✅ [HyperFrames] MP4 pronto: ${json.video_url}`);
+                    showToast(json.message || "🎬 Reel MP4 renderizado com HyperFrames!");
+                } else {
+                    appendTerminalLog(new Date().toLocaleTimeString(), `❌ [HyperFrames] Falha: ${json.message || 'erro desconhecido'}`);
+                    showToast('Erro ao renderizar via HyperFrames.');
+                }
+            } catch (e) {
+                appendTerminalLog(new Date().toLocaleTimeString(), `❌ [HyperFrames] Erro de conexão: ${e.message}`);
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = origText;
+                }
             }
         }
 

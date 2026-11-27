@@ -1,0 +1,88 @@
+{
+  "communities": {
+    "0": [
+      "painel_assets_manifest",
+      "painel_assets_manifest_background_color",
+      "painel_assets_manifest_description",
+      "painel_assets_manifest_display",
+      "painel_assets_manifest_icons",
+      "painel_assets_manifest_name",
+      "painel_assets_manifest_orientation",
+      "painel_assets_manifest_screenshots",
+      "painel_assets_manifest_short_name",
+      "painel_assets_manifest_start_url",
+      "painel_assets_manifest_theme_color"
+    ],
+    "1": [
+      "vercel",
+      "vercel_cleanurls",
+      "vercel_headers",
+      "vercel_version"
+    ],
+    "2": [
+      "painel_assets_sw"
+    ]
+  },
+  "cohesion": {
+    "0": 0.18181818181818182,
+    "1": 0.5,
+    "2": 1.0
+  },
+  "gods": [
+    {
+      "id": "painel_assets_manifest_short_name",
+      "label": "short_name",
+      "degree": 1
+    },
+    {
+      "id": "painel_assets_manifest_start_url",
+      "label": "start_url",
+      "degree": 1
+    },
+    {
+      "id": "painel_assets_manifest_display",
+      "label": "display",
+      "degree": 1
+    },
+    {
+      "id": "painel_assets_manifest_background_color",
+      "label": "background_color",
+      "degree": 1
+    },
+    {
+      "id": "painel_assets_manifest_theme_color",
+      "label": "theme_color",
+      "degree": 1
+    },
+    {
+      "id": "painel_assets_manifest_orientation",
+      "label": "orientation",
+      "degree": 1
+    },
+    {
+      "id": "painel_assets_manifest_icons",
+      "label": "icons",
+      "degree": 1
+    },
+    {
+      "id": "painel_assets_manifest_screenshots",
+      "label": "screenshots",
+      "degree": 1
+    },
+    {
+      "id": "vercel_cleanurls",
+      "label": "cleanUrls",
+      "degree": 1
+    },
+    {
+      "id": "vercel_headers",
+      "label": "headers",
+      "degree": 1
+    }
+  ],
+  "surprises": [],
+  "tokens": {
+    "input": 0,
+    "output": 0
+  }
+}
