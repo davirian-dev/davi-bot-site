@@ -95,6 +95,86 @@
             border-color: rgba(139, 92, 246, 0.4);
             box-shadow: 0 15px 35px -10px rgba(139, 92, 246, 0.25);
         }
+
+        /* Profitize Visual & Motion System */
+        ::selection {
+            background: rgba(139, 92, 246, 0.35);
+            color: #F8FAFC;
+        }
+        h1, h2, h3, .font-heading {
+            letter-spacing: -0.025em;
+            font-feature-settings: "ss01", "cv01";
+        }
+        .profitize-aurora {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .profitize-aurora::before,
+        .profitize-aurora::after {
+            content: "";
+            position: absolute;
+            width: 55vw;
+            height: 55vw;
+            max-width: 720px;
+            max-height: 720px;
+            border-radius: 9999px;
+            filter: blur(110px);
+            opacity: 0.22;
+            will-change: transform;
+        }
+        .profitize-aurora::before {
+            top: -18%;
+            left: -12%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.85), transparent 65%);
+            animation: profitize-orb-a 18s ease-in-out infinite alternate;
+        }
+        .profitize-aurora::after {
+            bottom: -18%;
+            right: -10%;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.75), transparent 65%);
+            animation: profitize-orb-b 22s ease-in-out infinite alternate;
+        }
+        @keyframes profitize-orb-a {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(8vw, 6vh, 0) scale(1.12); }
+        }
+        @keyframes profitize-orb-b {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(-7vw, -5vh, 0) scale(1.1); }
+        }
+        .profitize-spotlight {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+        .profitize-spotlight::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(139, 92, 246, 0.14), transparent 60%);
+            z-index: 1;
+        }
+        .profitize-spotlight:hover::before {
+            opacity: 1;
+        }
+        a[class*="bg-"], button[class*="bg-"] {
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        a[class*="bg-"]:active, button[class*="bg-"]:active {
+            transform: scale(0.98);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .profitize-aurora::before,
+            .profitize-aurora::after {
+                animation: none !important;
+            }
+        }
     </style>
 
   <link rel="canonical" href="https://davi-bot-site.vercel.app/">
@@ -900,6 +980,22 @@
               clearProps: 'transform,opacity'
             });
           }
+
+          // Profitize Aurora & Spotlight Hover
+          if (!document.querySelector('.profitize-aurora')) {
+            const aurora = document.createElement('div');
+            aurora.className = 'profitize-aurora';
+            aurora.setAttribute('aria-hidden', 'true');
+            document.body.prepend(aurora);
+          }
+          document.querySelectorAll('.card-hover, [class*="rounded-2xl"][class*="border"], [class*="rounded-3xl"][class*="border"]').forEach(function (card) {
+            card.classList.add('profitize-spotlight');
+            card.addEventListener('pointermove', function (e) {
+              const rect = card.getBoundingClientRect();
+              card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+              card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+            });
+          });
         });
       })();
     </script>
