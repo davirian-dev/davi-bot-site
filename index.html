@@ -175,6 +175,19 @@
                 animation: none !important;
             }
         }
+        /* AI Studio / Terminal dot-matrix grid overlay & tabular-nums */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image: radial-gradient(rgba(139, 92, 246, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .tabular-nums, .font-mono {
+            font-variant-numeric: tabular-nums;
+        }
     </style>
 
   <link rel="canonical" href="https://davi-bot-site.vercel.app/">
