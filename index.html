@@ -207,8 +207,29 @@
     }
   }
   </script>
+  <style>
+    /* Grainient-inspired subtle texture & 60fps CTA micro-interaction */
+    .bg-grain-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    }
+    .cta-shine {
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-shine::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cta-shine:hover::after {
+      transform: translateX(100%);
+    }
+  </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-purple-500 selection:text-white">
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-purple-500 selection:text-white bg-grain-overlay">
 
     <!-- Top Alert Bar -->
     <div class="bg-gradient-to-r from-purple-900/60 via-indigo-900/60 to-cyan-900/60 border-b border-purple-500/20 py-2 px-4 text-center text-xs font-medium text-slate-200 flex items-center justify-center gap-2">
@@ -284,7 +305,7 @@
 
             <!-- Botoes de Ação -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
-                <a href="#painel-ao-vivo" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-xl shadow-emerald-600/30 transition-all hover:scale-105">
+                <a href="#painel-ao-vivo" class="cta-shine w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-xl shadow-emerald-600/30 transition-all hover:scale-105">
                     <i data-lucide="play" class="w-5 h-5 fill-current"></i>
                     <span>Acessar Painel Online (Demo Ao Vivo)</span>
                 </a>
