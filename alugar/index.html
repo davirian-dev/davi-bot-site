@@ -35,7 +35,7 @@
 <style>
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
 :root{--bg:#0a1128;--bg2:#101a3a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.14);--txt:#f2f5ff;--mut:#a9b6d8;--grn:#25d366;--acc:#38e1ff}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -5%,#1d3a7a55,transparent),radial-gradient(700px 450px at -10% 30%,#0e5a3a44,transparent),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--txt);overflow-x:hidden;padding-bottom:92px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -5%,#1d3a7a55,transparent),radial-gradient(700px 450px at -10% 30%,#0e5a3a44,transparent),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--txt);overflow-x:hidden;padding-bottom:104px}html{scroll-padding-bottom:96px}
 a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 20px}
 nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
 .logo{font-weight:900;font-size:20px}.logo b{color:var(--grn)}
@@ -86,10 +86,12 @@ h2{font-size:clamp(30px,7vw,48px);font-weight:950;letter-spacing:-1px;margin:10p
 .faq{display:grid;gap:12px;margin-top:24px}
 details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;backdrop-filter:blur(12px)}
 summary{font-weight:850;cursor:pointer}details p{color:var(--mut);line-height:1.55;margin-top:10px}
-footer{padding:44px 0 10px;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.ctabar{position:fixed;left:14px;right:14px;bottom:14px;z-index:9;background:#0d1738e8;border:1px solid var(--line);backdrop-filter:blur(16px);border-radius:20px;padding:12px;display:flex;gap:10px;align-items:center}
-.ctabar div{flex:1}.ctabar b{display:block;font-size:15px}.ctabar span{color:var(--mut);font-size:12px}
-.ctabar a{background:var(--grn);color:#052e16;font-weight:950;padding:14px 18px;border-radius:14px;white-space:nowrap}
+footer{padding:44px 0 10px;color:var(--mut);font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+footer a{display:inline-flex;align-items:center;min-height:40px;padding:0 8px;margin:0 -8px}
+.ctabar{position:fixed;left:14px;right:14px;bottom:14px;z-index:9;background:#0d1738e8;border:1px solid var(--line);backdrop-filter:blur(16px);border-radius:20px;padding:10px 12px;display:flex;gap:10px;align-items:center;transition:transform .3s ease,opacity .3s ease}
+.ctabar.cta-hidden{transform:translateY(calc(100% + 20px));opacity:0;pointer-events:none}
+.ctabar div{flex:1;min-width:0}.ctabar b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctabar span{display:block;color:var(--mut);font-size:12px;line-height:1.35}
+.ctabar a{background:var(--grn);color:#052e16;font-weight:950;padding:12px 16px;border-radius:14px;white-space:nowrap}
 @media(min-width:860px){.hero{grid-template-columns:1.05fr .95fr;align-items:center;padding-top:56px}.bento{grid-template-columns:repeat(3,1fr)}.card.big{grid-column:span 2}.steps{grid-template-columns:repeat(3,1fr)}.step{flex-direction:column}.ctabar{display:none}body{padding-bottom:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 
@@ -192,4 +194,7 @@ function set(x){cur=Math.max(0,Math.min(max(),x));thumb.style.left=(5+cur)+'px';
 thumb.addEventListener('pointerdown',e=>{drag=true;startX=e.clientX-cur;thumb.setPointerCapture(e.pointerId)});
 thumb.addEventListener('pointermove',e=>{if(drag)set(e.clientX-startX)});
 thumb.addEventListener('pointerup',()=>{drag=false;if(cur>max()*0.85){set(max());location.href=url}else{thumb.style.transition='left .3s';fill.style.transition='width .3s';set(0);setTimeout(()=>{thumb.style.transition='';fill.style.transition=''},320)}});
+/* Auditoria de telas 17/12/2026: barra fixa some enquanto o CTA do hero esta visivel */
+const ctabar=document.querySelector('.ctabar'),heroCtas=document.querySelector('.hero .ctas');
+if(ctabar&&heroCtas&&'IntersectionObserver' in window){ctabar.classList.add('cta-hidden');new IntersectionObserver(es=>{es.forEach(e=>ctabar.classList.toggle('cta-hidden',e.isIntersecting))},{threshold:.15}).observe(heroCtas)}
 </script></body></html>

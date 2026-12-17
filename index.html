@@ -235,12 +235,27 @@
     .cta-shine:hover::after {
       transform: translateX(100%);
     }
+    /* Auditoria de telas 17/12/2026: barra superior, cookies e rodape no celular */
+    .top-alert { flex-wrap: wrap; }
+    .top-alert a { white-space: nowrap; flex: 0 0 auto; }
+    footer a { display: inline-flex; align-items: center; min-height: 38px; padding: 2px 6px; }
+    #lgpd-cookie-banner button { min-height: 38px; padding: 8px 16px; }
+    body.lgpd-open { padding-bottom: var(--lgpd-h, 150px); }
+    @media (max-width: 640px) {
+      body .top-alert { padding: 6px 12px; row-gap: 2px; }
+      .top-alert > span:first-child { display: none; }
+      .top-alert a { flex-basis: 100%; text-align: center; min-height: 28px; padding: 2px 0; }
+      #lgpd-cookie-banner { left: 12px; right: 12px; bottom: 12px; padding: 12px; display: flex; align-items: center; gap: 10px; }
+      #lgpd-cookie-banner p { margin-bottom: 0; flex: 1; }
+      #lgpd-cookie-banner > div { flex-direction: column; align-items: stretch; }
+      #lgpd-cookie-banner button { padding: 8px 12px; }
+    }
   </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col selection:bg-purple-500 selection:text-white bg-grain-overlay">
 
     <!-- Top Alert Bar -->
-    <div class="bg-gradient-to-r from-purple-900/60 via-indigo-900/60 to-cyan-900/60 border-b border-purple-500/20 py-2 px-4 text-center text-xs font-medium text-slate-200 flex items-center justify-center gap-2">
+    <div class="top-alert bg-gradient-to-r from-purple-900/60 via-indigo-900/60 to-cyan-900/60 border-b border-purple-500/20 py-2 px-4 text-center text-xs font-medium text-slate-200 flex items-center justify-center gap-2">
         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
         <span><strong>Servidor Online:</strong> Painel do Estúdio conectado via Cloudflare Tunnel e pronto para uso ao vivo!</span>
         <a href="#painel-ao-vivo" class="text-cyan-300 underline font-bold hover:text-white ml-1">Ver Painel Ao Vivo &rarr;</a>
@@ -1000,16 +1015,33 @@
       (function () {
         const key = 'davibot_lgpd_consent';
         const banner = document.getElementById('lgpd-cookie-banner');
+        // Reserva espaco no fim da pagina enquanto o banner esta aberto,
+        // pra nenhum conteudo ficar escondido atras dele (auditoria 17/12/2026).
+        function lgpdReserve() {
+          if (banner && !banner.classList.contains('hidden')) {
+            var h = banner.offsetHeight + 28;
+            document.body.classList.add('lgpd-open');
+            document.body.style.setProperty('--lgpd-h', h + 'px');
+            document.documentElement.style.scrollPaddingBottom = h + 'px';
+          } else {
+            document.body.classList.remove('lgpd-open');
+            document.documentElement.style.scrollPaddingBottom = '';
+          }
+        }
         if (banner && !localStorage.getItem(key)) {
           banner.classList.remove('hidden');
+          lgpdReserve();
+          window.addEventListener('resize', lgpdReserve);
         }
         document.getElementById('lgpd-accept')?.addEventListener('click', function () {
           localStorage.setItem(key, 'accepted');
           banner?.classList.add('hidden');
+          lgpdReserve();
         });
         document.getElementById('lgpd-decline')?.addEventListener('click', function () {
           localStorage.setItem(key, 'declined');
           banner?.classList.add('hidden');
+          lgpdReserve();
         });
         window.addEventListener('DOMContentLoaded', function () {
           if (window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
