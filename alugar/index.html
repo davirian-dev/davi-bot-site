@@ -100,6 +100,22 @@ footer a{display:inline-flex;align-items:center;min-height:40px;padding:0 8px;ma
 .dor .res{color:#8ff0b3;font-weight:700}
 .dor .cmds code{font-size:16px;padding:8px 14px}
 .planos .card{position:relative}.planos .card.big{grid-column:auto;border-color:#25d36699;box-shadow:0 18px 44px #25d36626}.planos .tag{position:absolute;top:18px;right:18px;background:var(--grn);color:#052e16;font-weight:950;font-size:12px;padding:6px 12px;border-radius:999px}
+.calc{margin-top:22px;background:linear-gradient(140deg,#25d36624,#38e1ff12);border:1px solid #25d36666;border-radius:26px;padding:26px;backdrop-filter:blur(14px)}
+.calc h3{font-size:24px;margin-bottom:6px}.calc .hint{color:var(--mut);line-height:1.5}
+.calcgrid{display:grid;gap:16px;margin-top:20px}
+.calc label{font-weight:850;font-size:14px;display:grid;gap:8px}
+.calc select,.calc input[type=number]{width:100%;min-height:54px;border-radius:14px;border:1px solid var(--line);background:#0d1738;color:var(--txt);font:inherit;font-weight:800;padding:0 14px}
+.stepper{display:grid;grid-template-columns:54px 1fr 54px;gap:8px}
+.stepper button{min-height:54px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:24px;font-weight:950;cursor:pointer}
+.calc .check{display:flex;gap:12px;align-items:flex-start;background:#0006;border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer}
+.calc .check input{width:22px;height:22px;flex:0 0 22px;accent-color:var(--grn)}
+.calc .check span{color:var(--mut);line-height:1.45;font-weight:600}.calc .check b{color:#fff}
+.calctotal{display:grid;gap:6px;background:#0008;border:1px solid var(--line);border-radius:18px;padding:20px}
+.calctotal small{color:var(--mut);font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.calctotal strong{font-size:clamp(34px,9vw,48px);line-height:1;color:#8ff0b3}
+.calctotal span{color:var(--mut);line-height:1.45}
+.calc .btn{display:block;text-align:center;margin-top:16px}
+@media(min-width:860px){.calcgrid{grid-template-columns:1fr 1fr}.calc .check,.calctotal{grid-column:span 2}}
 </style></head><body>
 <div class="wrap">
 <nav><div class="logo">RIAN<b>BOT</b></div><a class="pill" href="https://wa.me/5571996815876?text=Ol%C3%A1%20Davi!%20Quero%20testar%20o%20Rian%20Bot%20de%20WhatsApp%203%20dias%20gr%C3%A1tis%20no%20meu%20grupo.">Testar 3 dias grátis →</a></nav>
@@ -151,9 +167,28 @@ footer a{display:inline-flex;align-items:center;min-height:40px;padding:0 8px;ma
 <div class="bento planos">
 <article class="card"><div class="ico">🛡️</div><h3>Básico</h3><p><b style="font-size:28px;color:#fff">R$14,90</b>/mês por grupo</p><p>Pra grupo pequeno que quer ordem e resenha: moderação automática (anti-link, anti-fake, mute/ban), figurinhas e boas-vindas pra quem entra.</p><div class="cmds"><code>moderação</code><code>figurinhas</code><code>boas-vindas</code><code>sem fidelidade</code></div><div class="ctas"><a class="btn ghost" href="https://wa.me/5571996815876?text=Ol%C3%A1%20Davi!%20Quero%20testar%203%20dias%20gr%C3%A1tis%20o%20plano%20B%C3%A1sico%20do%20Rian%20Bot%20no%20meu%20grupo.">Testar 3 dias grátis</a></div></article>
 <article class="card big"><span class="tag">MAIS ESCOLHIDO</span><div class="ico">🤖</div><h3>Médio</h3><p><b style="font-size:28px;color:#fff">R$19,90</b>/mês por grupo</p><p>Tudo do Básico + jogos e economia/moedas pra manter o grupo vivo, e o pacote futebol e gamer: bolão, placar ao vivo, jogo grátis e promoções. Menu em lista tocável.</p><div class="cmds"><code>tudo do Básico</code><code>jogos + economia</code><code>futebol</code><code>gamer</code><code>grupo vivo</code></div><div class="ctas"><a class="btn" href="https://wa.me/5571996815876?text=Ol%C3%A1%20Davi!%20Quero%20testar%203%20dias%20gr%C3%A1tis%20o%20plano%20M%C3%A9dio%20do%20Rian%20Bot%20no%20meu%20grupo.">Testar 3 dias grátis</a></div></article>
-<article class="card"><div class="ico">🚀</div><h3>Completo</h3><p><b style="font-size:28px;color:#fff">R$49,90</b>/mês por grupo</p><p>Tudo do Médio + IA que responde no grupo, loja com Pix e prioridade no suporte. Os 368 comandos, sem trava.</p><div class="cmds"><code>tudo do Médio</code><code>IA</code><code>loja + Pix</code><code>suporte prioritário</code></div><div class="ctas"><a class="btn ghost" href="https://wa.me/5571996815876?text=Ol%C3%A1%20Davi!%20Quero%20testar%203%20dias%20gr%C3%A1tis%20o%20plano%20Completo%20do%20Rian%20Bot%20no%20meu%20grupo.">Testar 3 dias grátis</a></div></article>
+<article class="card"><div class="ico">🚀</div><h3>Completo</h3><p><b style="font-size:28px;color:#fff">R$49,90</b>/mês por grupo</p><p><b style="color:#fff">Pra quem vende no grupo e não quer viver no PV:</b> vitrine e catálogo, cobrança no Pix combinada com o cliente, agendamento, cadastro de cliente e relatório — o grupo atende e vende sem tu responderes preço um por um. Tudo do Médio, os 368 comandos sem trava e prioridade no suporte.</p><div class="cmds"><code>loja + Pix</code><code>catálogo</code><code>agendamento</code><code>relatório</code><code>suporte prioritário</code></div><div class="ctas"><a class="btn ghost" href="https://wa.me/5571996815876?text=Ol%C3%A1%20Davi!%20Quero%20testar%203%20dias%20gr%C3%A1tis%20o%20plano%20Completo%20do%20Rian%20Bot%20no%20meu%20grupo.">Testar 3 dias grátis</a></div></article>
 </div>
-<p class="lead" style="margin-top:18px">Pagamento no Pix combinado no WhatsApp e ativação após a confirmação por lá. Mais de um grupo? Chama no WhatsApp que a gente fecha um valor melhor.</p>
+
+<div class="calc" id="calculadora">
+<h3>Quantos grupos tu tens?</h3>
+<p class="hint">Escolhe o plano e a quantidade: o total mensal aparece na hora, sem precisar chamar no PV só pra saber o preço.</p>
+<div class="calcgrid">
+<label>Plano
+<select id="calc-plano">
+<option value="14.90" data-nome="Básico">Básico — R$14,90/grupo</option>
+<option value="19.90" data-nome="Médio" selected>Médio — R$19,90/grupo</option>
+<option value="49.90" data-nome="Completo">Completo — R$49,90/grupo</option>
+</select></label>
+<label>Quantidade de grupos
+<span class="stepper"><button type="button" id="calc-menos" aria-label="Diminuir grupos">−</button><input type="number" id="calc-grupos" value="1" min="1" max="50" inputmode="numeric" aria-label="Quantidade de grupos"><button type="button" id="calc-mais" aria-label="Aumentar grupos">+</button></span></label>
+<label class="check"><input type="checkbox" id="calc-numero"><span><b>Número dedicado do bot: +R$15/mês</b><br>Um número só pro bot nos teus grupos, sem usar o teu número pessoal. Não vem incluso no plano; é opcional e combinado na contratação.</span></label>
+<div class="calctotal" aria-live="polite"><small>Total mensal</small><strong id="calc-total">R$19,90/mês</strong><span id="calc-detalhe">1 grupo no plano Médio</span></div>
+</div>
+<a class="btn" id="calc-cta" href="https://wa.me/5571996815876?text=Ol%C3%A1%20Davi!%20Quero%20o%20Rian%20Bot%20no%20plano%20M%C3%A9dio%20para%201%20grupo%2C%20total%20de%20R%2419%2C90%2Fm%C3%AAs.%20Quero%20come%C3%A7ar%20pelos%203%20dias%20gr%C3%A1tis.">Pedir 3 dias grátis nesse plano</a>
+<p class="hint" style="margin-top:12px">Teste de 3 dias grátis antes de pagar. Depois, Pix combinado no WhatsApp e ativação após a confirmação por lá.</p>
+</div>
+<p class="lead" style="margin-top:18px">Pagamento no Pix combinado no WhatsApp e ativação após a confirmação por lá. Número dedicado opcional por +R$15/mês no total — sem promessa de número incluso nem ativação imediata.</p>
 </section>
 <section>
 <div class="kicker">Como funciona</div><h2>Do pedido ao bot no ar.</h2>
@@ -176,9 +211,9 @@ footer a{display:inline-flex;align-items:center;min-height:40px;padding:0 8px;ma
 <details><summary>Preciso deixar meu celular ligado?</summary><p>Não. O bot roda 24/7 em servidor próprio — teu celular pode desligar que ele continua atendendo.</p></details>
 <details><summary>Serve pro meu tipo de grupo?</summary><p>Ele tem perfis prontos pra gamer, futebol, loja/aluguel e comunidade, com 368 comandos no total. A gente ativa o perfil certo pro teu caso.</p></details>
 <details><summary>Posso ver funcionando antes?</summary><p>Pode — e no teu próprio grupo: o <b>teste de 3 dias grátis</b> coloca o Rian Bot completo no teu grupo, sem cartão. Tu vês funcionando com teus membros antes de pagar qualquer coisa. <a href="https://wa.me/5571996815876?text=Ol%C3%A1%20Davi!%20Quero%20testar%20o%20Rian%20Bot%20de%20WhatsApp%203%20dias%20gr%C3%A1tis%20no%20meu%20grupo." style="color:var(--acc);font-weight:800">Pedir o teste grátis →</a></p></details>
-<details><summary>Quanto custa?</summary><p>Teste de 3 dias grátis em qualquer plano, sem cartão. Depois: Básico R$14,90/mês (moderação, figurinhas e boas-vindas), Médio R$19,90/mês (o mais escolhido: + jogos, economia, futebol e gamer) ou Completo R$49,90/mês (tudo + IA, loja/Pix e prioridade no suporte) — por grupo, sem fidelidade. Pagamento no Pix combinado no WhatsApp, com ativação após a confirmação por lá.</p></details>
+<details><summary>Quanto custa?</summary><p>Teste de 3 dias grátis em qualquer plano, sem cartão. Depois: Básico R$14,90/mês (moderação, figurinhas e boas-vindas), Médio R$19,90/mês (o mais escolhido: + jogos, economia, futebol e gamer) ou Completo R$49,90/mês (pra quem vende no grupo: loja/Pix, catálogo, agendamento, cliente, relatório e prioridade no suporte) — por grupo, sem fidelidade. Pagamento no Pix combinado no WhatsApp, com ativação após a confirmação por lá.</p></details>
 <details><summary>O preço muda se meu grupo crescer?</summary><p>Não. É preço fechado por grupo em qualquer plano — Básico R$14,90, Médio R$19,90 ou Completo R$49,90/mês — tenha teu grupo 20 ou 500 membros. Sem faixa de preço por tamanho.</p></details>
-<details><summary>Como fica o número do bot?</summary><p>O bot entra no teu grupo e o número é combinado na contratação, pelo WhatsApp — ele não vem incluso no plano.</p></details>
+<details><summary>Como fica o número do bot?</summary><p>O número não vem incluso no plano. Se quiseres um <b>número dedicado só pro bot</b>, sem usar teu número pessoal, são <b>+R$15/mês no total</b> — é só marcar na calculadora acima. Tudo é combinado na contratação pelo WhatsApp: Pix combinado por lá e ativação após a confirmação, sem ativação imediata prometida.</p></details>
 <details><summary>O bot precisa ser admin do grupo?</summary><p>Pra moderação (apagar link, mutar, banir), sim: o WhatsApp exige admin pra isso. Tu promoves o bot a admin quando ele entrar.</p></details>
 <details><summary>E se eu não quiser continuar?</summary><p>É só não renovar: o bot para de responder e nada é apagado do teu grupo. Sem multa e sem cobrança chata.</p></details>
 </div>
@@ -195,6 +230,23 @@ function set(x){cur=Math.max(0,Math.min(max(),x));thumb.style.left=(5+cur)+'px';
 thumb.addEventListener('pointerdown',e=>{drag=true;startX=e.clientX-cur;thumb.setPointerCapture(e.pointerId)});
 thumb.addEventListener('pointermove',e=>{if(drag)set(e.clientX-startX)});
 thumb.addEventListener('pointerup',()=>{drag=false;if(cur>max()*0.85){set(max());location.href=url}else{thumb.style.transition='left .3s';fill.style.transition='width .3s';set(0);setTimeout(()=>{thumb.style.transition='';fill.style.transition=''},320)}});
+
+/* Calculadora multi-grupo (comparativo Becca, 19/12/2026) */
+(function(){
+const plano=document.getElementById('calc-plano'),grupos=document.getElementById('calc-grupos'),numero=document.getElementById('calc-numero'),total=document.getElementById('calc-total'),detalhe=document.getElementById('calc-detalhe'),cta=document.getElementById('calc-cta');
+if(!plano)return;
+const fmt=v=>'R$'+v.toFixed(2).replace('.',',');
+function upd(){
+let g=Math.max(1,Math.min(50,parseInt(grupos.value,10)||1));grupos.value=g;
+const preco=parseFloat(plano.value),nome=plano.selectedOptions[0].dataset.nome,extra=numero.checked?15:0,soma=preco*g+extra;
+total.textContent=fmt(soma)+'/mês';
+detalhe.textContent=g+(g===1?' grupo':' grupos')+' no plano '+nome+' ('+fmt(preco)+' por grupo)'+(extra?' + número dedicado '+fmt(extra):'');
+cta.href='https://wa.me/5571996815876?text='+encodeURIComponent('Olá Davi! Quero o Rian Bot no plano '+nome+' para '+g+(g===1?' grupo':' grupos')+(extra?', com número dedicado (+R$15/mês)':'')+', total de '+fmt(soma)+'/mês. Quero começar pelos 3 dias grátis.');
+}
+document.getElementById('calc-menos').addEventListener('click',()=>{grupos.value=(parseInt(grupos.value,10)||1)-1;upd()});
+document.getElementById('calc-mais').addEventListener('click',()=>{grupos.value=(parseInt(grupos.value,10)||1)+1;upd()});
+[plano,grupos,numero].forEach(el=>el.addEventListener('input',upd));upd();
+})();
 /* Auditoria de telas 17/12/2026: barra fixa some enquanto o CTA do hero esta visivel */
 const ctabar=document.querySelector('.ctabar'),heroCtas=document.querySelector('.hero .ctas');
 if(ctabar&&heroCtas&&'IntersectionObserver' in window){ctabar.classList.add('cta-hidden');new IntersectionObserver(es=>{es.forEach(e=>ctabar.classList.toggle('cta-hidden',e.isIntersecting))},{threshold:.15}).observe(heroCtas)}
