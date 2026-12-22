@@ -915,14 +915,14 @@ Prazo, material de origem e forma de entrega são combinados na conversa antes d
     <footer class="mt-auto py-10 border-t border-brand-border bg-[#04060A] text-slate-500 text-xs text-center">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-                © 2026 <strong>Davi Bot YT</strong> · Desenvolvido por <a href="https://davirian-tech.vercel.app" target="_blank" class="text-purple-400 hover:underline">Davi Rian</a>.
+                © 2026 <strong>Davi Bot YT</strong> · Desenvolvido por <a href="https://tech.davirian.live/?utm_source=davi_bot_cortes&utm_medium=cross_link&utm_campaign=ecossistema_tech" target="_blank" class="text-purple-400 hover:underline">Davi Rian</a>.
             </div>
             <div class="flex items-center gap-6">
                 <a href="/painel/" target="_blank" class="hover:text-emerald-400 flex items-center gap-1 font-bold">
                     <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Painel Demo
                 </a>
                 
-                <a href="https://davirian-tech.vercel.app" target="_blank" class="hover:text-slate-300 flex items-center gap-1">
+                <a href="https://tech.davirian.live/?utm_source=davi_bot_cortes&utm_medium=cross_link&utm_campaign=ecossistema_tech" target="_blank" class="hover:text-slate-300 flex items-center gap-1">
                     <i data-lucide="external-link" class="w-4 h-4"></i> Portfólio do Criador
                 </a>
             </div>
@@ -1072,5 +1072,10 @@ Prazo, material de origem e forma de entrega são combinados na conversa antes d
         });
       })();
     </script>
+<!-- ecossistema: funil entrou -> cta_click (GTM/dataLayer existente) -->
+<script>
+window.dataLayer=window.dataLayer||[];dataLayer.push({event:'entrou',origem_site:'davi_bot_cortes',mundo:'tech'});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href;if(h.indexOf('utm_source=')>-1||/wa\.me|chat\.whatsapp\.com/.test(h)){dataLayer.push({event:'cta_click',origem_site:'davi_bot_cortes',mundo:'tech',cta_id:a.getAttribute('data-track')||(a.textContent||'').trim().replace(/\s+/g,' ').slice(0,60),destino:h.split('?')[0]});}},true);
+</script>
 </body>
 </html>
