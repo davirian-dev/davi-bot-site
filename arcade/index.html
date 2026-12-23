@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arcade Rian Bot — mini jogos no celular</title>
+<meta name="description" content="Três mini jogos leves pra jogar no celular sem baixar nada: Cobrinha da Praça, Pulo do Craque e Memória da Torcida. Recorde salvo no aparelho.">
+<meta property="og:title" content="Arcade Rian Bot">
+<meta property="og:description" content="Mini jogos leves no celular: cobrinha, pulo e memória. Sem baixar nada.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--bg:#071224;--card:#0d1d38;--card2:#12264a;--txt:#eef4ff;--mut:#9db4d8;--blue:#2f8cff;--green:#22c55e;--gold:#f5c542;--red:#ef4444;--border:#1e3a66}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:480px;margin:0 auto;padding:16px 14px 32px}
+h1{font-size:26px;margin:6px 0 2px;letter-spacing:.2px}
+h1 span{color:var(--blue)}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.tabs button{min-height:52px;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--txt);font-size:14px;font-weight:700;padding:8px 4px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px}
+.panel[hidden]{display:none}
+.score{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut);margin-bottom:10px}
+.score b{color:var(--txt);font-size:18px}
+canvas{display:block;width:100%;height:auto;background:#081a33;border:1px solid var(--border);border-radius:12px;touch-action:none}
+.hint{color:var(--mut);font-size:13px;margin:10px 2px 0;text-align:center}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.actions button,.actions a{min-height:50px;border-radius:14px;border:1px solid var(--border);background:var(--card2);color:var(--txt);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;padding:8px}
+.actions .primary{background:var(--green);border-color:var(--green);color:#06280f}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,56px);gap:6px;justify-content:center;margin-top:12px}
+.pad button{border-radius:14px;border:1px solid var(--border);background:var(--card2);color:var(--txt);font-size:22px;cursor:pointer}
+.pad .up{grid-column:2}.pad .left{grid-column:1;grid-row:2}.pad .down{grid-column:2;grid-row:2}.pad .right{grid-column:3;grid-row:2}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mem button{aspect-ratio:3/4;border-radius:12px;border:1px solid var(--border);background:var(--card2);color:var(--gold);font-size:30px;cursor:pointer}
+.mem button.open{background:#173a6e}
+.mem button.done{background:#14532d;border-color:var(--green);color:#bbf7d0}
+footer{color:var(--mut);font-size:13px;text-align:center;margin-top:18px}
+footer a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Arcade <span>Rian Bot</span></h1>
+<p class="sub">Três mini jogos leves, um dedo e sessão curta. Sem baixar nada — recorde salvo neste aparelho.</p>
+
+<div class="tabs" role="tablist" aria-label="Jogos">
+<button role="tab" id="tab-cobrinha" aria-selected="true" aria-controls="panel-cobrinha">Cobrinha da Praça</button>
+<button role="tab" id="tab-pulo" aria-selected="false" aria-controls="panel-pulo">Pulo do Craque</button>
+<button role="tab" id="tab-memoria" aria-selected="false" aria-controls="panel-memoria">Memória da Torcida</button>
+</div>
+
+<section class="panel" id="panel-cobrinha" role="tabpanel" aria-labelledby="tab-cobrinha">
+<div class="score"><span>Pontos <b id="snake-score">0</b></span><span>Recorde <b id="snake-best">0</b></span></div>
+<canvas id="snake" width="360" height="360" aria-label="Jogo da cobrinha"></canvas>
+<p class="hint" id="snake-hint">Desliza o dedo ou usa as setas pra guiar. Come a bola, não bate.</p>
+<div class="pad" aria-label="Direções">
+<button class="up" data-dir="up" aria-label="Cima">▲</button>
+<button class="left" data-dir="left" aria-label="Esquerda">◀</button>
+<button class="down" data-dir="down" aria-label="Baixo">▼</button>
+<button class="right" data-dir="right" aria-label="Direita">▶</button>
+</div>
+<div class="actions">
+<button class="primary" id="snake-start">Jogar</button>
+<a id="snake-share" href="#" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+</div>
+</section>
+
+<section class="panel" id="panel-pulo" role="tabpanel" aria-labelledby="tab-pulo" hidden>
+<div class="score"><span>Pontos <b id="jump-score">0</b></span><span>Recorde <b id="jump-best">0</b></span></div>
+<canvas id="jump" width="360" height="220" aria-label="Jogo do pulo"></canvas>
+<p class="hint" id="jump-hint">Toca na tela pra pular os cones. Um toque, um pulo.</p>
+<div class="actions">
+<button class="primary" id="jump-start">Jogar</button>
+<a id="jump-share" href="#" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+</div>
+</section>
+
+<section class="panel" id="panel-memoria" role="tabpanel" aria-labelledby="tab-memoria" hidden>
+<div class="score"><span>Pares <b id="mem-score">0/6</b></span><span>Jogadas <b id="mem-moves">0</b></span><span>Recorde <b id="mem-best">—</b></span></div>
+<div class="mem" id="mem-grid" aria-label="Cartas da memória"></div>
+<p class="hint" id="mem-hint">Acha os 6 pares com o menor número de jogadas.</p>
+<div class="actions">
+<button class="primary" id="mem-start">Embaralhar de novo</button>
+<a id="mem-share" href="#" target="_blank" rel="noopener">Compartilhar no WhatsApp</a>
+</div>
+</section>
+
+<footer>Feito pra comunidade · no WhatsApp, manda <b>!arcade</b> pro bot<br><a href="/">Rian Bot</a> · <a href="https://davirian.live">FutGamer</a></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const store={get(k){try{return Number(localStorage.getItem(k))||0}catch(e){return 0}},set(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}};
+function shareLink(el,jogo,pontos){
+  const txt=`Fiz ${pontos} no ${jogo} do Arcade Rian Bot. Bate meu recorde: https://bot.davirian.live/arcade/`;
+  el.href="https://wa.me/?text="+encodeURIComponent(txt);
+}
+// abas
+const tabs=[...document.querySelectorAll('[role="tab"]')];
+function selectTab(tab){
+  tabs.forEach(t=>{const on=t===tab;t.setAttribute("aria-selected",on);$(t.getAttribute("aria-controls")).hidden=!on;});
+  stopSnake();stopJump();
+}
+tabs.forEach(t=>t.addEventListener("click",()=>selectTab(t)));
+
+/* ===== Cobrinha da Praça ===== */
+const sc=$("snake"),sx=sc.getContext("2d"),CELL=18,COLS=20,ROWS=20;
+let snake,dir,nextDir,food,snakeScore,snakeTimer=null;
+$("snake-best").textContent=store.get("arcade-cobrinha");
+shareLink($("snake-share"),"Cobrinha da Praça",store.get("arcade-cobrinha"));
+function snakeReset(){
+  snake=[{x:9,y:10},{x:8,y:10},{x:7,y:10}];dir={x:1,y:0};nextDir=dir;snakeScore=0;
+  $("snake-score").textContent="0";placeFood();drawSnake();
+}
+function placeFood(){
+  do{food={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*ROWS)}}
+  while(snake.some(s=>s.x===food.x&&s.y===food.y));
+}
+function drawSnake(){
+  sx.fillStyle="#081a33";sx.fillRect(0,0,360,360);
+  sx.strokeStyle="#0f2a52";for(let i=1;i<COLS;i++){sx.beginPath();sx.moveTo(i*CELL,0);sx.lineTo(i*CELL,360);sx.stroke();sx.beginPath();sx.moveTo(0,i*CELL);sx.lineTo(360,i*CELL);sx.stroke();}
+  sx.fillStyle="#f5c542";sx.beginPath();sx.arc(food.x*CELL+9,food.y*CELL+9,7,0,7);sx.fill();
+  snake.forEach((s,i)=>{sx.fillStyle=i===0?"#22c55e":"#16a34a";sx.fillRect(s.x*CELL+1,s.y*CELL+1,CELL-2,CELL-2);});
+}
+function snakeStep(){
+  dir=nextDir;
+  const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+  if(head.x<0||head.y<0||head.x>=COLS||head.y>=ROWS||snake.some(s=>s.x===head.x&&s.y===head.y)){snakeOver();return;}
+  snake.unshift(head);
+  if(head.x===food.x&&head.y===food.y){snakeScore+=10;$("snake-score").textContent=snakeScore;placeFood();}
+  else snake.pop();
+  drawSnake();
+}
+function snakeOver(){
+  stopSnake();
+  const best=Math.max(store.get("arcade-cobrinha"),snakeScore);
+  store.set("arcade-cobrinha",best);$("snake-best").textContent=best;
+  shareLink($("snake-share"),"Cobrinha da Praça",snakeScore);
+  $("snake-hint").textContent=`Fim de jogo: ${snakeScore} pontos. Toca em Jogar pra tentar de novo.`;
+  $("snake-start").textContent="Jogar de novo";
+}
+function stopSnake(){if(snakeTimer){clearInterval(snakeTimer);snakeTimer=null;}}
+$("snake-start").addEventListener("click",()=>{
+  stopSnake();snakeReset();$("snake-hint").textContent="Desliza o dedo ou usa as setas pra guiar. Come a bola, não bate.";
+  snakeTimer=setInterval(snakeStep,140);
+});
+const DIRS={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
+function setDir(name){const d=DIRS[name];if(d&&!(d.x===-dir.x&&d.y===-dir.y))nextDir=d;}
+document.querySelectorAll(".pad button").forEach(b=>b.addEventListener("click",()=>setDir(b.dataset.dir)));
+let touchStart=null;
+sc.addEventListener("touchstart",e=>{touchStart=e.touches[0];},{passive:true});
+sc.addEventListener("touchmove",e=>{
+  if(!touchStart)return;e.preventDefault();
+  const t=e.touches[0],dx=t.clientX-touchStart.clientX,dy=t.clientY-touchStart.clientY;
+  if(Math.abs(dx)+Math.abs(dy)<24)return;
+  setDir(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"));
+  touchStart=t;
+},{passive:false});
+document.addEventListener("keydown",e=>{
+  const map={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right"};
+  if(map[e.key]&&!$("panel-cobrinha").hidden){e.preventDefault();setDir(map[e.key]);}
+  if(e.code==="Space"&&!$("panel-pulo").hidden){e.preventDefault();jumpTap();}
+});
+snakeReset();
+
+/* ===== Pulo do Craque ===== */
+const jc=$("jump"),jx=jc.getContext("2d");
+let jumpY,jumpV,obstacles,jumpScore,jumpTimer=null,jumpFrame=0;
+$("jump-best").textContent=store.get("arcade-pulo");
+shareLink($("jump-share"),"Pulo do Craque",store.get("arcade-pulo"));
+const GROUND=186;
+function jumpReset(){jumpY=GROUND;jumpV=0;obstacles=[];jumpScore=0;jumpFrame=0;$("jump-score").textContent="0";drawJump();}
+function drawJump(){
+  jx.fillStyle="#081a33";jx.fillRect(0,0,360,220);
+  jx.fillStyle="#14532d";jx.fillRect(0,GROUND+24,360,10);
+  jx.strokeStyle="#22c55e";jx.beginPath();jx.moveTo(0,GROUND+24);jx.lineTo(360,GROUND+24);jx.stroke();
+  // craque: círculo azul com faixa
+  jx.fillStyle="#2f8cff";jx.beginPath();jx.arc(56,jumpY+12,13,0,7);jx.fill();
+  jx.fillStyle="#fff";jx.fillRect(43,jumpY+9,26,5);
+  // cones
+  obstacles.forEach(o=>{jx.fillStyle="#f97316";jx.beginPath();jx.moveTo(o.x,GROUND+24);jx.lineTo(o.x+10,GROUND-6);jx.lineTo(o.x+20,GROUND+24);jx.closePath();jx.fill();jx.fillStyle="#fff";jx.fillRect(o.x+4,GROUND+10,12,4);});
+}
+function jumpStep(){
+  jumpFrame++;
+  jumpV+=0.7;jumpY+=jumpV;
+  if(jumpY>=GROUND){jumpY=GROUND;jumpV=0;}
+  if(jumpFrame%70===0)obstacles.push({x:370});
+  const speed=4+Math.min(3,jumpScore/150);
+  obstacles.forEach(o=>o.x-=speed);
+  obstacles=obstacles.filter(o=>o.x>-30);
+  jumpScore++;if(jumpScore%5===0)$("jump-score").textContent=Math.floor(jumpScore/5);
+  const hit=obstacles.some(o=>o.x<66&&o.x+20>46&&jumpY>GROUND-26);
+  drawJump();
+  if(hit)jumpOver();
+}
+function jumpOver(){
+  stopJump();
+  const pontos=Math.floor(jumpScore/5);
+  const best=Math.max(store.get("arcade-pulo"),pontos);
+  store.set("arcade-pulo",best);$("jump-best").textContent=best;$("jump-score").textContent=pontos;
+  shareLink($("jump-share"),"Pulo do Craque",pontos);
+  $("jump-hint").textContent=`Bateu no cone: ${pontos} pontos. Toca em Jogar pra tentar de novo.`;
+  $("jump-start").textContent="Jogar de novo";
+}
+function stopJump(){if(jumpTimer){clearInterval(jumpTimer);jumpTimer=null;}}
+function jumpTap(){if(jumpTimer&&jumpY>=GROUND)jumpV=-12.5;}
+$("jump-start").addEventListener("click",()=>{
+  stopJump();jumpReset();$("jump-hint").textContent="Toca na tela pra pular os cones. Um toque, um pulo.";
+  jumpTimer=setInterval(jumpStep,20);
+});
+jc.addEventListener("pointerdown",jumpTap);
+jumpReset();
+
+/* ===== Memória da Torcida ===== */
+const SYMBOLS=["★","●","▲","■","♥","◆"];
+let memOpen=[],memPairs=0,memMoves=0,memLock=false;
+function memBestLabel(){const b=store.get("arcade-memoria");$("mem-best").textContent=b?b+" jogadas":"—";}
+memBestLabel();
+shareLink($("mem-share"),"Memória da Torcida",store.get("arcade-memoria")||0);
+function memReset(){
+  memOpen=[];memPairs=0;memMoves=0;memLock=false;
+  $("mem-score").textContent="0/6";$("mem-moves").textContent="0";
+  $("mem-hint").textContent="Acha os 6 pares com o menor número de jogadas.";
+  const deck=[...SYMBOLS,...SYMBOLS].sort(()=>Math.random()-0.5);
+  const grid=$("mem-grid");grid.innerHTML="";
+  deck.forEach(sym=>{
+    const b=document.createElement("button");
+    b.textContent="?";b.dataset.sym=sym;b.setAttribute("aria-label","Carta virada");
+    b.addEventListener("click",()=>memFlip(b));
+    grid.appendChild(b);
+  });
+}
+function memFlip(b){
+  if(memLock||b.classList.contains("open")||b.classList.contains("done"))return;
+  b.textContent=b.dataset.sym;b.classList.add("open");memOpen.push(b);
+  if(memOpen.length<2)return;
+  memMoves++;$("mem-moves").textContent=memMoves;
+  const[a,c]=memOpen;memOpen=[];
+  if(a.dataset.sym===c.dataset.sym){
+    a.classList.add("done");c.classList.add("done");memPairs++;
+    $("mem-score").textContent=memPairs+"/6";
+    if(memPairs===6){
+      const prev=store.get("arcade-memoria");
+      if(!prev||memMoves<prev)store.set("arcade-memoria",memMoves);
+      memBestLabel();shareLink($("mem-share"),"Memória da Torcida",memMoves+" jogadas");
+      $("mem-hint").textContent=`Fechou em ${memMoves} jogadas. Compartilha e desafia a torcida.`;
+    }
+  }else{
+    memLock=true;
+    setTimeout(()=>{a.textContent="?";c.textContent="?";a.classList.remove("open");c.classList.remove("open");memLock=false;},650);
+  }
+}
+$("mem-start").addEventListener("click",memReset);
+memReset();
+</script>
+</body>
+</html>
