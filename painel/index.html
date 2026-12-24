@@ -1036,11 +1036,11 @@
             if (url.includes('/api/media/hyperframes-render')) {
                 return new Response(JSON.stringify({
                     "status": "ok",
-                    "video_url": "./assets/demo_casalzaum_reel.mp4",
+                    "video_url": "",
                     "resolution": "1080x1920",
                     "duration": 14,
                     "has_voice": true,
-                    "message": "(Demo) Vídeo de exemplo pré-gravado — nada foi renderizado agora."
+                    "message": "(Demo) Render simulado — nenhum vídeo foi gerado nesta demo pública."
                 }), { status: 200, headers: { 'Content-Type': 'application/json' } });
             }
 
@@ -1926,7 +1926,7 @@
                         </div>
 
                         <div class="step-card" style="padding: 14px; background: rgba(0,0,0,0.3); border-radius: 10px; border: 1px solid rgba(255,255,255,0.06);">
-                            <div style="font-size: 12px; font-weight: 700; color: #fbbf24; margin-bottom: 4px;">⚡ 4. Pix Casalzaum</div>
+                            <div style="font-size: 12px; font-weight: 700; color: #fbbf24; margin-bottom: 4px;">⚡ 4. Pix</div>
                             <div style="font-size: 11px; color: #94a3b8; margin-bottom: 8px;">Gatilho de liberação instantânea de acesso após pagamento.</div>
                             <code style="font-size: 10px; display: block; background: rgba(0,0,0,0.5); padding: 4px 6px; border-radius: 4px; color: #fde68a;">POST /webhook/pix</code>
                         </div>
@@ -4116,8 +4116,8 @@
                     appendTerminalLog(new Date().toLocaleTimeString(), `✅ [HyperFrames] MP4 pronto: ${json.video_url}`);
                     showToast(json.message || "🎬 Reel MP4 renderizado com HyperFrames!");
                 } else {
-                    appendTerminalLog(new Date().toLocaleTimeString(), `❌ [HyperFrames] Falha: ${json.message || 'erro desconhecido'}`);
-                    showToast('Erro ao renderizar via HyperFrames.');
+                    appendTerminalLog(new Date().toLocaleTimeString(), `ℹ️ [HyperFrames] ${json.message || 'sem vídeo nesta demo'}`);
+                    showToast(json.message || 'Demo: nenhum vídeo foi gerado.');
                 }
             } catch (e) {
                 appendTerminalLog(new Date().toLocaleTimeString(), `❌ [HyperFrames] Erro de conexão: ${e.message}`);
