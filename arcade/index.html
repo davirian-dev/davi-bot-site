@@ -117,13 +117,15 @@ function snakeReset(){
   $("snake-score").textContent="0";placeFood();drawSnake();
 }
 function placeFood(){
+  // Tabuleiro cheio = vitória (3970 pts); sem isto o do-while travava a aba.
+  if(snake.length>=COLS*ROWS){food=null;snakeOver(true);return;}
   do{food={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*ROWS)}}
   while(snake.some(s=>s.x===food.x&&s.y===food.y));
 }
 function drawSnake(){
   sx.fillStyle="#081a33";sx.fillRect(0,0,360,360);
   sx.strokeStyle="#0f2a52";for(let i=1;i<COLS;i++){sx.beginPath();sx.moveTo(i*CELL,0);sx.lineTo(i*CELL,360);sx.stroke();sx.beginPath();sx.moveTo(0,i*CELL);sx.lineTo(360,i*CELL);sx.stroke();}
-  sx.fillStyle="#f5c542";sx.beginPath();sx.arc(food.x*CELL+9,food.y*CELL+9,7,0,7);sx.fill();
+  if(food){sx.fillStyle="#f5c542";sx.beginPath();sx.arc(food.x*CELL+9,food.y*CELL+9,7,0,7);sx.fill();}
   snake.forEach((s,i)=>{sx.fillStyle=i===0?"#22c55e":"#16a34a";sx.fillRect(s.x*CELL+1,s.y*CELL+1,CELL-2,CELL-2);});
 }
 function snakeStep(){
@@ -135,12 +137,12 @@ function snakeStep(){
   else snake.pop();
   drawSnake();
 }
-function snakeOver(){
+function snakeOver(won){
   stopSnake();
   const best=Math.max(store.get("arcade-cobrinha"),snakeScore);
   store.set("arcade-cobrinha",best);$("snake-best").textContent=best;
   shareLink($("snake-share"),"Cobrinha da Praça",snakeScore);
-  $("snake-hint").textContent=`Fim de jogo: ${snakeScore} pontos. Toca em Jogar pra tentar de novo.`;
+  $("snake-hint").textContent=won?`Você encheu a praça inteira: ${snakeScore} pontos! Recorde máximo.`:`Fim de jogo: ${snakeScore} pontos. Toca em Jogar pra tentar de novo.`;
   $("snake-start").textContent="Jogar de novo";
 }
 function stopSnake(){if(snakeTimer){clearInterval(snakeTimer);snakeTimer=null;}}
@@ -189,7 +191,9 @@ function jumpStep(){
   jumpV+=0.7;jumpY+=jumpV;
   if(jumpY>=GROUND){jumpY=GROUND;jumpV=0;}
   if(jumpFrame%70===0)obstacles.push({x:370});
-  const speed=4+Math.min(3,jumpScore/150);
+  // Teto 3->5 (auditoria 24/12): com 3 a velocidade travava aos 9s e o
+  // recorde virava só resistência; com 5 segue subindo até ~15s (150 pts).
+  const speed=4+Math.min(5,jumpScore/150);
   obstacles.forEach(o=>o.x-=speed);
   obstacles=obstacles.filter(o=>o.x>-30);
   jumpScore++;if(jumpScore%5===0)$("jump-score").textContent=Math.floor(jumpScore/5);
@@ -225,7 +229,10 @@ function memReset(){
   memOpen=[];memPairs=0;memMoves=0;memLock=false;
   $("mem-score").textContent="0/6";$("mem-moves").textContent="0";
   $("mem-hint").textContent="Acha os 6 pares com o menor número de jogadas.";
-  const deck=[...SYMBOLS,...SYMBOLS].sort(()=>Math.random()-0.5);
+  // Fisher-Yates: sort com comparador aleatório enviesava as primeiras
+  // posições (1ª carta de um par caía na casa 0 em 25,9% vs 16,7% justo).
+  const deck=[...SYMBOLS,...SYMBOLS];
+  for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
   const grid=$("mem-grid");grid.innerHTML="";
   deck.forEach(sym=>{
     const b=document.createElement("button");
