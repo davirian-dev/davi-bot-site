@@ -1036,11 +1036,11 @@
             if (url.includes('/api/media/hyperframes-render')) {
                 return new Response(JSON.stringify({
                     "status": "ok",
-                    "video_url": "",
+                    "video_url": "../assets/videos/davi_bot_demo.mp4",
                     "resolution": "1080x1920",
-                    "duration": 14,
+                    "duration": 62,
                     "has_voice": true,
-                    "message": "(Demo) Render simulado — nenhum vídeo foi gerado nesta demo pública."
+                    "message": "(Demo) Vídeo de exemplo pré-gravado — nada foi renderizado agora."
                 }), { status: 200, headers: { 'Content-Type': 'application/json' } });
             }
 
@@ -4116,8 +4116,8 @@
                     appendTerminalLog(new Date().toLocaleTimeString(), `✅ [HyperFrames] MP4 pronto: ${json.video_url}`);
                     showToast(json.message || "🎬 Reel MP4 renderizado com HyperFrames!");
                 } else {
-                    appendTerminalLog(new Date().toLocaleTimeString(), `ℹ️ [HyperFrames] ${json.message || 'sem vídeo nesta demo'}`);
-                    showToast(json.message || 'Demo: nenhum vídeo foi gerado.');
+                    appendTerminalLog(new Date().toLocaleTimeString(), `❌ [HyperFrames] Falha: ${json.message || 'erro desconhecido'}`);
+                    showToast('Erro ao renderizar via HyperFrames.');
                 }
             } catch (e) {
                 appendTerminalLog(new Date().toLocaleTimeString(), `❌ [HyperFrames] Erro de conexão: ${e.message}`);
