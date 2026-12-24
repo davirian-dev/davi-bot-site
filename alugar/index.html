@@ -121,7 +121,10 @@ footer a{display:inline-flex;align-items:center;min-height:40px;padding:0 8px;ma
 .formbox .form-embed{margin-top:18px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
 .formbox iframe{display:block;width:100%;height:1240px;border:0}
 @media(max-width:560px){.formbox{padding:18px}.formbox iframe{height:1400px}}
-</style></head><body>
+</style><style>/* toque >=44px no dedo (23/12/2026); checkbox 24px = piso AA, o cartao-label inteiro e o alvo */
+@media (pointer:coarse){.pill{display:inline-flex;align-items:center;min-height:44px}footer a{min-height:44px}.calc .check input{width:24px;height:24px;flex-basis:24px}}
+</style>
+</head><body>
 <div class="wrap">
 <nav><div class="logo">RIAN<b>BOT</b></div><a class="pill" href="https://wa.me/5571996815876?text=Ol%C3%A1%20Davi!%20Quero%20testar%20o%20Rian%20Bot%20de%20WhatsApp%203%20dias%20gr%C3%A1tis%20no%20meu%20grupo." data-track="cta_pill_topo">Testar 3 dias grátis →</a></nav>
 <header class="hero">
