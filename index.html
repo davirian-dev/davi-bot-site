@@ -202,17 +202,15 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Davi Bot SaaS",
-    "operatingSystem": "All",
-    "applicationCategory": "MultimediaApplication",
-    "description": "Automação inteligente para corte, renderização e transcrição de vídeos curtos com IA.",
+    "@type": "Service",
+    "name": "Davi Bot YT — serviço de cortes de vídeo",
+    "description": "Serviço de cortes: 30 cortes por R$ 497 ou 60 cortes por R$ 897, combinados pelo WhatsApp. Painel público é demo simulada; download/instalação pausados. Dublagem e clonagem de voz não fazem parte do pacote de cortes.",
     "url": "https://bot.davirian.live/",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "BRL"
-    }
+    "provider": {"@type": "Person", "name": "Davi Rian"},
+    "offers": [
+      {"@type": "Offer", "name": "30 cortes", "price": "497", "priceCurrency": "BRL"},
+      {"@type": "Offer", "name": "60 cortes", "price": "897", "priceCurrency": "BRL"}
+    ]
   }
   </script>
   <style>
@@ -285,19 +283,15 @@
                     <span>🎬</span> CapCut Pro
                 </a>
                 <a href="#recursos" class="hover:text-white transition-colors">Recursos</a>
-                <a href="#instalacao-ia" class="hover:text-white transition-colors">Cortes</a>
-                <a href="#multiplataforma" class="hover:text-white transition-colors">Cortes</a>
+                <a href="#cortes" class="hover:text-white transition-colors">Cortes</a>
+                <a href="/alugar" class="hover:text-white transition-colors">Rian Bot (alugar)</a>
             </nav>
 
             <!-- Ações -->
             <div class="flex items-center gap-3">
-                <a href="./painel/" target="_blank" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-emerald-600/30 transition-all hover:scale-105">
+                <a href="./painel/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-emerald-600/30 transition-all hover:scale-105">
                     <i data-lucide="external-link" class="w-4 h-4"></i>
                     <span>Abrir Painel</span>
-                </a>
-                <a href="#instalacao-ia" class="hidden sm:flex px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs sm:text-sm items-center gap-2 shadow-lg shadow-purple-600/30 transition-all hover:scale-105">
-                    <i data-lucide="sparkles" class="w-4 h-4"></i>
-                    <span>Prompt IA</span>
                 </a>
             </div>
         </div>
@@ -339,7 +333,7 @@
                     <span>Ver Pacotes de Cortes</span>
                 </a>
 
-                <a href="https://wa.me/5571996815876?text=Ol%C3%A1%20Davi!%20Quero%20o%20pacote%20de%20cortes%20(30%20por%20R%24%20497%20ou%2060%20por%20R%24%20897)." target="_blank" class="w-full sm:w-auto px-6 py-4 rounded-xl bg-brand-card border border-brand-border hover:border-slate-500 text-slate-200 font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all"><span>💬 Pedir Cortes no WhatsApp</span></a>
+                <a href="https://wa.me/5571996815876?text=Ol%C3%A1%20Davi!%20Quero%20o%20pacote%20de%20cortes%20(30%20por%20R%24%20497%20ou%2060%20por%20R%24%20897)." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-4 rounded-xl bg-brand-card border border-brand-border hover:border-slate-500 text-slate-200 font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all"><span>💬 Pedir Cortes no WhatsApp</span></a>
             </div>
 
             <!-- Vídeo Demonstrativo do Davi Bot em Ação -->
@@ -435,7 +429,7 @@
                 </div>
 
                 <div class="flex items-center gap-3">
-                    <a href="/painel/" target="_blank" class="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-emerald-600/30 transition-all hover:scale-105">
+                    <a href="/painel/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-emerald-600/30 transition-all hover:scale-105">
                         <i data-lucide="maximize-2" class="w-4 h-4"></i>
                         <span>Abrir Painel em Tela Cheia</span>
                     </a>
@@ -463,7 +457,7 @@
                     </div>
 
                     <div class="flex items-center gap-2 text-slate-400 text-xs flex-shrink-0">
-                        <a href="/painel/" target="_blank" title="Abrir em Nova Aba" class="hover:text-white transition-colors p-1">
+                        <a href="/painel/" target="_blank" rel="noopener noreferrer" title="Abrir em Nova Aba" class="hover:text-white transition-colors p-1">
                             <i data-lucide="external-link" class="w-4 h-4"></i>
                         </a>
                     </div>
@@ -485,7 +479,7 @@
                             <span class="font-bold text-white block">Quer editar no seu celular ou PC?</span>
                             <span class="text-slate-400 text-[11px]">Você pode acessar o mesmo painel de qualquer lugar.</span>
                         </div>
-                        <a href="/painel/" target="_blank" class="px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center gap-1.5 flex-shrink-0">
+                        <a href="/painel/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center gap-1.5 flex-shrink-0">
                             <span>Acessar Direto</span>
                             <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                         </a>
@@ -573,9 +567,9 @@
                     <div class="w-12 h-12 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center mb-4 text-xl">
                         🧪
                     </div>
-                    <h3 class="text-lg font-bold text-white mb-2">6. Teste A/B de capas (demo)</h3>
+                    <h3 class="text-lg font-bold text-white mb-2">6. Teste A/B de capas (conceito na demo — não incluso)</h3>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Monitora o vídeo após o lançamento: se a capa A tiver taxa de cliques menor que 4%, o bot troca para a capa B automaticamente no YouTube!
+                        Conceito mostrado na demo: comparar capa A e capa B pelo clique. Não é troca automática no teu YouTube e não faz parte do pacote de cortes — tu recebes as capas e trocas na tua conta, se quiser.
                     </p>
                 </div>
 
@@ -599,9 +593,9 @@
                 </div>
 
                 <div class="flex-shrink-0">
-                    <a href="/painel/" target="_blank" class="px-6 py-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-purple-600/30 transition-all hover:scale-105">
+                    <a href="/painel/" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-purple-600/30 transition-all hover:scale-105">
                         <i data-lucide="sparkles" class="w-4 h-4"></i>
-                        <span>Gerar Pacote Agora</span>
+                        <span>Explorar a demo (simulação)</span>
                     </a>
                 </div>
             </div>
@@ -693,7 +687,7 @@ Prazo, material de origem e forma de entrega são combinados na conversa antes d
                     <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 font-bold flex items-center justify-center mb-4 text-base border border-indigo-500/30">
                         3
                     </div>
-                    <h3 class="text-base font-bold text-white mb-1">Voice Studio</h3>
+                    <h3 class="text-base font-bold text-white mb-1">Legenda no idioma do material</h3>
                     <p class="text-xs text-slate-400 leading-relaxed">
                         Legenda no idioma do material; dublagem/clonagem de voz não fazem parte do pacote de cortes.
                     </p>
@@ -733,8 +727,8 @@ Prazo, material de origem e forma de entrega são combinados na conversa antes d
                 <div class="p-6 rounded-2xl bg-brand-card border border-brand-border"><div class="text-2xl font-extrabold text-white">30 cortes</div><div class="text-emerald-400 font-bold text-xl mt-1">R$ 497</div><p class="text-xs text-slate-400 mt-2">Para testar o formato no seu canal.</p></div>
                 <div class="p-6 rounded-2xl bg-brand-card border border-emerald-500/40"><div class="text-2xl font-extrabold text-white">60 cortes</div><div class="text-emerald-400 font-bold text-xl mt-1">R$ 897</div><p class="text-xs text-slate-400 mt-2">Para manter ritmo de postagem por mais tempo.</p></div>
             </div>
-            <a href="https://wa.me/5571996815876?text=Ol%C3%A1%20Davi!%20Quero%20o%20pacote%20de%20cortes%20(30%20por%20R%24%20497%20ou%2060%20por%20R%24%20897)." target="_blank" class="inline-flex mt-8 px-8 py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-black font-extrabold text-sm items-center gap-2">💬 Pedir no WhatsApp</a>
-            <p class="text-[11px] text-slate-500 mt-4">Produto de vídeo/cortes. Bot de WhatsApp para alugar é outro produto (Rian Bot, em /alugar).</p>
+            <a href="https://wa.me/5571996815876?text=Ol%C3%A1%20Davi!%20Quero%20o%20pacote%20de%20cortes%20(30%20por%20R%24%20497%20ou%2060%20por%20R%24%20897)." target="_blank" rel="noopener noreferrer" class="inline-flex mt-8 px-8 py-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-black font-extrabold text-sm items-center gap-2">💬 Pedir no WhatsApp</a>
+            <p class="text-[11px] text-slate-500 mt-4">Produto de vídeo/cortes. Bot de WhatsApp para alugar é outro produto: <a href="/alugar" class="underline text-emerald-400 font-bold">Rian Bot, em /alugar</a>.</p>
         </div>
     </section>
 
@@ -793,7 +787,7 @@ Prazo, material de origem e forma de entrega são combinados na conversa antes d
                         </div>
                     </div>
 
-                    <a href="https://wa.me/5571996815876?text=Ol%C3%A1%20Davi!%20Simulei%20no%20site%20e%20quero%20ativar%20o%20Davi%20Bot%20para%20o%20meu%20canal." target="_blank" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-black font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 transition-all hover:scale-105 animate-pulse">
+                    <a href="https://wa.me/5571996815876?text=Ol%C3%A1%20Davi!%20Simulei%20no%20site%20e%20quero%20ativar%20o%20Davi%20Bot%20para%20o%20meu%20canal." target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-black font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 transition-all hover:scale-105 animate-pulse">
                         <i data-lucide="zap" class="w-4 h-4"></i>
                         <span>Pedir Pacote de Cortes</span>
                     </a>
@@ -818,9 +812,9 @@ Prazo, material de origem e forma de entrega são combinados na conversa antes d
                     <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex items-center justify-center mb-5 text-xl">
                         🎙️
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2">Voice Studio & Sua Voz</h3>
+                    <h3 class="text-xl font-bold text-white mb-2">Voice Studio &amp; Sua Voz <span class="text-xs font-bold text-amber-400">(conceito na demo — não incluso)</span></h3>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Grave uma amostra de 20 segundos e tenha seus roteiros narrados com o seu próprio tom e sotaque sem precisar regravar.
+                        Conceito do estúdio mostrado na demo. Clonagem/narração com a tua voz não faz parte do pacote de cortes vendido nesta página.
                     </p>
                 </div>
 
@@ -829,9 +823,9 @@ Prazo, material de origem e forma de entrega são combinados na conversa antes d
                     <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mb-5 text-xl">
                         🌐
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2">Dublagem Multi-idiomas</h3>
+                    <h3 class="text-xl font-bold text-white mb-2">Dublagem Multi-idiomas <span class="text-xs font-bold text-amber-400">(conceito na demo — não incluso)</span></h3>
                     <p class="text-sm text-slate-300 leading-relaxed">
-                        Exporte faixas nativas em Inglês, Espanhol e Francês para ativar o recurso de múltiplas faixas de áudio do YouTube e ganhar em dólar.
+                        Conceito do estúdio mostrado na demo. Dublagem em outros idiomas não faz parte do pacote de cortes vendido nesta página.
                     </p>
                 </div>
 
@@ -891,10 +885,10 @@ Prazo, material de origem e forma de entrega são combinados na conversa antes d
                     <span class="text-xs font-bold text-cyan-400 tracking-wider uppercase">Versão instalada (pausada)</span>
                     <h3 class="text-2xl sm:text-3xl font-heading font-extrabold text-white mt-1 mb-3">Download pausado para revisão</h3>
                     <p class="text-sm text-slate-300 leading-relaxed max-w-lg mb-6">
-                        O instalador público foi retirado do ar em 22/12/2026 para revisão de segurança e atualização de versão. Enquanto isso, o que está à venda é o serviço de cortes (30/R$ 497, 60/R$ 897) pelo WhatsApp. Davi Bot YT é produto de vídeo/cortes — não é o Rian Bot de WhatsApp (esse mora em /alugar).
+                        O instalador público foi retirado do ar em 22/12/2026 para revisão de segurança e atualização de versão. Enquanto isso, o que está à venda é o serviço de cortes (30/R$ 497, 60/R$ 897) pelo WhatsApp. Davi Bot YT é produto de vídeo/cortes — não é o Rian Bot de WhatsApp (esse mora em <a href="/alugar" class="underline text-emerald-400 font-bold">/alugar</a>).
                     </p>
                     <div class="flex flex-wrap items-center gap-3">
-                        <a href="https://wa.me/5571996815876?text=Ol%C3%A1%20Davi!%20Quero%20o%20pacote%20de%20cortes%20(30%20por%20R%24%20497%20ou%2060%20por%20R%24%20897)." target="_blank" class="w-full sm:w-auto px-6 py-4 rounded-xl bg-brand-card border border-brand-border hover:border-slate-500 text-slate-200 font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all"><span>💬 Pedir Cortes no WhatsApp</span></a>
+                        <a href="https://wa.me/5571996815876?text=Ol%C3%A1%20Davi!%20Quero%20o%20pacote%20de%20cortes%20(30%20por%20R%24%20497%20ou%2060%20por%20R%24%20897)." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-4 rounded-xl bg-brand-card border border-brand-border hover:border-slate-500 text-slate-200 font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all"><span>💬 Pedir Cortes no WhatsApp</span></a>
                         
                     </div>
                 </div>
@@ -903,7 +897,7 @@ Prazo, material de origem e forma de entrega são combinados na conversa antes d
                     <div class="text-xs text-slate-400 font-mono mb-1">Criado & Mantido por</div>
                     <div class="text-lg font-bold text-white">Davi Rian</div>
                     <div class="text-xs text-purple-400 font-mono mb-4">Dev em formação & Creator</div>
-                    <a href="https://wa.me/5571996815876?text=Ol%C3%A1%20Davi!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20Davi%20Bot." target="_blank" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center justify-center md:justify-end gap-1">
+                    <a href="https://wa.me/5571996815876?text=Ol%C3%A1%20Davi!%20Gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20Davi%20Bot." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-emerald-400 hover:text-emerald-300 flex items-center justify-center md:justify-end gap-1">
                         <span>Falar no WhatsApp</span>
                         <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                     </a>
@@ -916,27 +910,27 @@ Prazo, material de origem e forma de entrega são combinados na conversa antes d
     <footer class="mt-auto py-10 border-t border-brand-border bg-[#04060A] text-slate-500 text-xs text-center">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-                © 2026 <strong>Davi Bot YT</strong> · Desenvolvido por <a href="https://tech.davirian.live/?utm_source=davi_bot_cortes&utm_medium=cross_link&utm_campaign=ecossistema_tech" target="_blank" class="text-purple-400 hover:underline">Davi Rian</a>.
+                © 2026 <strong>Davi Bot YT</strong> · Desenvolvido por <a href="https://tech.davirian.live/?utm_source=davi_bot_cortes&utm_medium=cross_link&utm_campaign=ecossistema_tech" target="_blank" rel="noopener noreferrer" class="text-purple-400 hover:underline">Davi Rian</a>.
             </div>
             <div class="flex items-center gap-6">
-                <a href="/painel/" target="_blank" class="hover:text-emerald-400 flex items-center gap-1 font-bold">
+                <a href="/painel/" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 flex items-center gap-1 font-bold">
                     <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Painel Demo
                 </a>
                 
-                <a href="https://tech.davirian.live/?utm_source=davi_bot_cortes&utm_medium=cross_link&utm_campaign=ecossistema_tech" target="_blank" class="hover:text-slate-300 flex items-center gap-1">
+                <a href="https://tech.davirian.live/?utm_source=davi_bot_cortes&utm_medium=cross_link&utm_campaign=ecossistema_tech" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 flex items-center gap-1">
                     <i data-lucide="external-link" class="w-4 h-4"></i> Portfólio do Criador
                 </a>
             </div>
         </div>
     
-    <footer style="text-align: center; margin-top: 50px; padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.08); font-size: 13px; color: #a1a1aa;">
+    <div style="text-align: center; margin-top: 50px; padding: 24px 0; border-top: 1px solid rgba(255,255,255,0.08); font-size: 13px; color: #a1a1aa;">
       <p style="margin-bottom: 8px;">© 2026 Davi Bot SaaS. Todos os direitos reservados.</p>
       <div style="display: flex; gap: 16px; justify-content: center;">
         <a href="/privacidade.html" style="color: #8b5cf6; text-decoration: none;">Política de Privacidade</a>
         <a href="/termos.html" style="color: #8b5cf6; text-decoration: none;">Termos de Uso</a>
       </div>
+    </div>
     </footer>
-</footer>
 
     <!-- Script de Copiar Prompt e Lucide -->
     <script>
