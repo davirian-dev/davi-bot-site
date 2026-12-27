@@ -163,6 +163,38 @@
             color: #ffffff !important;
             border-color: #4f46e5 !important;
         }
+        [data-theme="light"] .category-pill.active span {
+            color: #ffffff !important;
+        }
+        [data-theme="light"] #demo-banner {
+            background: linear-gradient(90deg, #eef2ff 0%, #e0e7ff 50%, #eef2ff 100%) !important;
+            border-bottom: 1px solid #c7d2fe !important;
+        }
+        [data-theme="light"] #demo-banner strong {
+            color: #3730a3 !important;
+        }
+        [data-theme="light"] #demo-banner a {
+            background: #ffffff !important;
+            border-color: #818cf8 !important;
+            color: #3730a3 !important;
+        }
+        [data-theme="light"] #backend-engine-pill {
+            background: #f1f5f9 !important;
+            border-color: #cbd5e1 !important;
+        }
+        [data-theme="light"] #backend-engine-text {
+            color: #1e293b !important;
+        }
+        [data-theme="light"] .social-tab-btn.active {
+            background: #0284c7 !important;
+            border-color: #0284c7 !important;
+            color: #ffffff !important;
+        }
+        [data-theme="light"] .health-tab-btn.active {
+            background: #059669 !important;
+            border-color: #059669 !important;
+            color: #ffffff !important;
+        }
         [data-theme="light"] .card h2,
         [data-theme="light"] h1,
         [data-theme="light"] h2,
@@ -333,6 +365,7 @@
             color: #1e293b !important;
         }
         [data-theme="light"] #auth-modal > div,
+        [data-theme="light"] #ai-install-modal > div,
         [data-theme="light"] #developer-support-modal > div,
         [data-theme="light"] #pro-upgrade-modal > div,
         [data-theme="light"] #multiplatform-modal > div {
@@ -344,6 +377,7 @@
         [data-theme="light"] #developer-support-modal h2,
         [data-theme="light"] #pro-upgrade-modal h2,
         [data-theme="light"] #auth-modal h2,
+        [data-theme="light"] #ai-install-modal h2,
         [data-theme="light"] #multiplatform-modal h3 {
             color: #0f172a !important;
         }
@@ -6885,6 +6919,16 @@
             const m = document.getElementById('pro-upgrade-modal');
             if (m) m.style.display = 'none';
         }
+
+        document.addEventListener('keydown', function (ev) {
+            if (ev.key !== 'Escape') return;
+            ['auth-modal', 'ai-install-modal', 'briefing-modal-panel', 'multiplatform-modal', 'developer-support-modal', 'pro-upgrade-modal'].forEach(function (id) {
+                const el = document.getElementById(id);
+                if (el && el.style.display && el.style.display !== 'none') {
+                    el.style.display = 'none';
+                }
+            });
+        });
 
         function copyPixKey() {
             showToast('Chave Pix indisponível nesta demo. O apoio é combinado pelo site/WhatsApp oficial.');
