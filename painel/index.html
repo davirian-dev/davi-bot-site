@@ -4764,10 +4764,10 @@
                         html += `
                             <div class="queue-item">
                                 <div>
-                                    <strong>${item.task_type}</strong> (${item.channel_key})
-                                    <div style="color: var(--text-dim); font-size: 11px;">Custo aprox: ~${item.estimated_cost} pontos</div>
+                                    <strong>${item.task_type || item.title || 'Tarefa'}</strong> (${item.channel_key || item.channel || 'Demo'})
+                                    <div style="color: var(--text-dim); font-size: 11px;">${item.estimated_cost != null ? `Custo aprox: ~${item.estimated_cost} pontos` : (item.progress != null ? `Progresso: ${item.progress}%` : 'Simulação')}</div>
                                 </div>
-                                <span class="badge badge-warning">Aguardando</span>
+                                <span class="badge badge-warning">${item.status || 'Aguardando'}</span>
                             </div>
                         `;
                     });
