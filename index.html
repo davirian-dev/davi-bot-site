@@ -7,15 +7,17 @@
     function gtag(){dataLayer.push(arguments);}
     (function(){
       var l=false;
+      var evs=['pointerdown','keydown','touchstart','scroll'];
       function load(){
         if(l)return;
         try{if(localStorage.getItem('davibot_lgpd_consent')!=='accepted')return;}catch(e){return;}
         l=true;
+        evs.forEach(function(e){removeEventListener(e,load,{passive:true});});
         gtag('js', new Date());
         gtag('config', 'GTM-WW9ZW6DM');
         var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=GTM-WW9ZW6DM';document.head.appendChild(s);
       }
-      ['pointerdown','keydown','touchstart','scroll'].forEach(function(e){addEventListener(e,load,{once:true,passive:true});});
+      evs.forEach(function(e){addEventListener(e,load,{passive:true});});
       if('requestIdleCallback' in window){requestIdleCallback(load,{timeout:2500});}else{setTimeout(load,2000);}
     })();
   </script>
