@@ -19,6 +19,7 @@
         gtag('config', 'GTM-WW9ZW6DM');
         var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=GTM-WW9ZW6DM';document.head.appendChild(s);
       }
+      window.__loadGtag = load;
       evs.forEach(function(e){addEventListener(e,load,{passive:true});});
       if('requestIdleCallback' in window){requestIdleCallback(load,{timeout:2500});}else{setTimeout(load,2000);}
     })();
@@ -176,7 +177,7 @@
     /* Auditoria de telas 17/12/2026: barra superior, cookies e rodape no celular */
     .top-alert { flex-wrap: wrap; }
     .top-alert a { white-space: nowrap; flex: 0 0 auto; }
-    footer a { display: inline-flex; align-items: center; min-height: 38px; padding: 2px 6px; }
+    footer a { display: inline-flex; align-items: center; min-height: 44px; padding: 2px 6px; }
     #lgpd-cookie-banner button { min-height: 38px; padding: 8px 16px; }
     body.lgpd-open { padding-bottom: var(--lgpd-h, 150px); }
     @media (max-width: 640px) {
@@ -584,7 +585,7 @@ Prazo, material de origem e forma de entrega são combinados na conversa antes d
                     <span>🔮 Claude Code</span>
                 </div>
                 <div class="p-3 rounded-xl bg-brand-dark border border-brand-border flex items-center justify-center gap-2">
-                    <span>💻 Cloud Code / Cursor</span>
+                    <span>💻 Claude Code / Cursor</span>
                 </div>
             </div>
         </div>
@@ -686,7 +687,7 @@ Prazo, material de origem e forma de entrega são combinados na conversa antes d
                 <div class="lg:col-span-7 space-y-6">
                     <div>
                         <div class="flex justify-between items-center mb-2">
-                            <label class="text-sm font-bold text-white">Visualizações Mensais (Shorts / Vídeos):</label>
+                            <label for="slider-views" class="text-sm font-bold text-white">Visualizações Mensais (Shorts / Vídeos):</label>
                             <span id="display-views" class="text-base font-extrabold text-cyan-400 font-mono">1.000.000 views</span>
                         </div>
                         <input type="range" id="slider-views" min="50000" max="10000000" step="50000" value="1000000" class="w-full accent-cyan-400 cursor-pointer h-2 bg-brand-dark rounded-lg">
@@ -961,8 +962,8 @@ Prazo, material de origem e forma de entrega são combinados na conversa antes d
             Usamos cookies essenciais e métricas para melhorar sua experiência no Davi Bot. Veja nossa <a href="/privacidade.html" class="text-emerald-400 underline font-semibold">Política de Privacidade</a>.
         </p>
         <div class="flex items-center gap-2 justify-end">
-            <button id="lgpd-decline" class="px-3 py-1.5 rounded-lg border border-white/15 text-slate-300 hover:bg-white/10 transition-colors">Recusar</button>
-            <button id="lgpd-accept" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-semibold transition-colors">Aceitar</button>
+            <button id="lgpd-decline" class="px-3 py-2.5 min-h-[44px] rounded-lg border border-white/15 text-slate-300 hover:bg-white/10 transition-colors">Recusar</button>
+            <button id="lgpd-accept" class="px-3 py-2.5 min-h-[44px] rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-semibold transition-colors">Aceitar</button>
         </div>
     </div>
 
@@ -991,12 +992,13 @@ Prazo, material de origem e forma de entrega são combinados na conversa antes d
           window.addEventListener('resize', lgpdReserve);
         }
         document.getElementById('lgpd-accept')?.addEventListener('click', function () {
-          localStorage.setItem(key, 'accepted');
+          try { localStorage.setItem(key, 'accepted'); } catch (e) {}
           banner?.classList.add('hidden');
           lgpdReserve();
+          if (typeof window.__loadGtag === 'function') window.__loadGtag();
         });
         document.getElementById('lgpd-decline')?.addEventListener('click', function () {
-          localStorage.setItem(key, 'declined');
+          try { localStorage.setItem(key, 'declined'); } catch (e) {}
           banner?.classList.add('hidden');
           lgpdReserve();
         });
