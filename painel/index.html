@@ -1265,7 +1265,7 @@
                 <div id="backend-engine-pill" title="Demo: simulação local, sem engine conectada" style="display: inline-flex; align-items: center; gap: 6px; background: rgba(0, 0, 0, 0.45); border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: 11px; font-weight: 700;">
                     <span id="backend-engine-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; display: inline-block; box-shadow: 0 0 8px rgba(148, 163, 184, 0.5);"></span>
                     <span id="backend-engine-text" style="color: #cbd5e1;">Engine: simulação local (demo)</span>
-                    <button onclick="checkBackendHealth(true)" style="background: none; border: none; color: #818cf8; cursor: pointer; padding: 0 2px; font-size: 12px;" title="Reconectar">🔄</button>
+                    <button onclick="showToast('Modo demonstração: simulação local ativa.')" style="background: none; border: none; color: #818cf8; cursor: pointer; padding: 0 2px; font-size: 12px;" aria-label="Status da simulação" title="Status da simulação">🔄</button>
                 </div>
                 <!-- Seletor de Modo Preto / Modo Branco -->
                 <div id="theme-selector-pill" style="display: inline-flex; align-items: center; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px;">
@@ -3961,7 +3961,11 @@
             const term = document.getElementById('live-terminal');
             const div = document.createElement('div');
             div.className = 'term-log';
-            div.innerHTML = `<span class="term-time">[${time}]</span> ${text}`;
+            const span = document.createElement('span');
+            span.className = 'term-time';
+            span.textContent = `[${String(time ?? '')}]`;
+            div.appendChild(span);
+            div.appendChild(document.createTextNode(' ' + String(text ?? '')));
             term.appendChild(div);
             term.scrollTop = term.scrollHeight;
         }
@@ -4506,7 +4510,13 @@
             if (sub) {
                 if (s.youtube || s.tiktok || s.instagram) {
                     const activeH = [s.youtube, s.tiktok, s.instagram].filter(Boolean).join(', ');
-                    sub.innerHTML = `Ativo no navegador: <strong style="color: #4ade80;">${activeH}</strong> • Toque para editar`;
+                    sub.textContent = '';
+                    sub.appendChild(document.createTextNode('Ativo no navegador: '));
+                    const st = document.createElement('strong');
+                    st.style.color = '#4ade80';
+                    st.textContent = activeH;
+                    sub.appendChild(st);
+                    sub.appendChild(document.createTextNode(' • Toque para editar'));
                 } else {
                     sub.innerText = 'Toque para abrir e inserir seus links/arrobas para personalizar os roteiros e legendas';
                 }
@@ -5336,7 +5346,7 @@
         }
 
         async function triggerChangeThumbnailModal(channelKey, videoId) {
-            const inputPath = prompt("Insira o caminho absoluto da nova miniatura (PNG/JPG) gerada no SaaS Studio ou envie uma foto:", `/home/daviemari/.gemini/antigravity/scratch/davi_bot/assets/fut/thumbnails_final/thumb_neymar_seus_gols_oficial.png`);
+            const inputPath = prompt("Insira o caminho relativo ou nome da nova miniatura (PNG/JPG):", "assets/thumbnails/capa_oficial.png");
             if (!inputPath) return;
 
             showToast("🖼️ Enviando nova miniatura para o YouTube via API...");
@@ -5572,7 +5582,12 @@
             feedback.style.background = 'rgba(56, 189, 248, 0.1)';
             feedback.style.border = '1px solid rgba(56, 189, 248, 0.3)';
             feedback.style.color = '#38bdf8';
-            feedback.innerHTML = `⏳ <strong>Processando IA:</strong> Gerando arquivos .srt sincronizados e enviando via YouTube Data API (captions.insert) para o vídeo <code>${vid}</code> nos idiomas [${langs.join(', ').toUpperCase()}]...`;
+            feedback.textContent = '';
+            feedback.appendChild(document.createTextNode('⏳ '));
+            const stCap = document.createElement('strong');
+            stCap.textContent = 'Processando IA:';
+            feedback.appendChild(stCap);
+            feedback.appendChild(document.createTextNode(` Gerando arquivos .srt sincronizados e enviando via YouTube Data API (captions.insert) para o vídeo ${vid} nos idiomas [${langs.join(', ').toUpperCase()}]...`));
 
             showToast('🚀 Injetando legendas no vídeo do YouTube...');
             appendTerminalLog(new Date().toLocaleTimeString(), `📝 [CAPTIONS API]: Gerando e injetando faixas de legendas no vídeo ${vid} (${ch})...`);
@@ -6516,7 +6531,7 @@
                 const res = await fetch('/api/auth/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ provider: 'google', email: 'davirian.contato@gmail.com' })
+                    body: JSON.stringify({ provider: 'google', email: '' })
                 });
                 const data = await res.json();
                 if (data.status === 'ok') {
